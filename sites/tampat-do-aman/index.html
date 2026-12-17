@@ -15,7 +15,7 @@
   <meta property="og:url" content="https://example.com/" />
   <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"LodgingBusiness","name":"Tampat Do Aman","description":"Coastal eco-retreat at the Tip of Borneo, Kudat, Sabah.","telephone":"+601131502826","address":{"@type":"PostalAddress","streetAddress":"Kampung Bavanggazo, Simpang Mengayau","postalCode":"89050","addressLocality":"Kudat","addressRegion":"Sabah","addressCountry":"MY"}}
+  {"@context":"https://schema.org","@type":"LodgingBusiness","name":"Tampat Do Aman","description":"Coastal eco-retreat at the Tip of Borneo, Kudat, Sabah.","telephone":"+60000000000","address":{"@type":"PostalAddress","streetAddress":"Kampung Bavanggazo, Simpang Mengayau","postalCode":"89050","addressLocality":"Kudat","addressRegion":"Sabah","addressCountry":"MY"}}
   </script>
 
   <!-- Google Fonts: Fraunces (warm editorial serif) + Plus Jakarta Sans (clean geometric sans) -->
@@ -883,7 +883,7 @@
               Kampung Bavanggazo, Simpang Mengayau
             </h3>
             <p class="text-xs sm:text-sm text-sand/85 leading-relaxed mb-5">
-              89050 Kudat, Sabah, Malaysia · WhatsApp: <strong>+60 11-3150 2826</strong>
+              89050 Kudat, Sabah, Malaysia · WhatsApp: <strong>+60 00-000 0000</strong>
             </p>
 
             <!-- Scenic Preview Card inside Location Box -->
@@ -1351,7 +1351,7 @@
             <!-- Availability Check WhatsApp Line Directly Below Button -->
             <p class="text-center text-xs text-navySoft mt-3 leading-relaxed">
               <span data-i18n="doubleCheckPrefix">Want to double-check chalet availability before transferring?</span>
-              <a href="https://wa.me/601131502826?text=Hi%20Tampat%20Do%20Aman%2C%20I%27d%20like%20to%20double-check%20chalet%20availability%20in%20Kudat."
+              <a href="https://wa.me/60000000000?text=Hi%20Tampat%20Do%20Aman%2C%20I%27d%20like%20to%20double-check%20chalet%20availability%20in%20Kudat."
                 target="_blank" rel="noopener noreferrer"
                 class="font-semibold text-seaglass underline hover:text-navy ml-1" data-i18n="chatWhatsappLink">
                 Chat with us on WhatsApp
@@ -1439,7 +1439,7 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <!-- Send Booking to WhatsApp (+60 11-3150 2826) -->
+          <!-- Send Booking to WhatsApp (+60 00-000 0000) -->
           <a id="voucherWhatsappLink" href="#" target="_blank" rel="noopener noreferrer"
             class="flex items-center justify-center gap-2 bg-terracotta hover:bg-terracottaDark text-white font-semibold text-xs sm:text-sm py-3 px-4 rounded-xl shadow transition text-center">
             <span data-i18n="sendWhatsappBtn">Send Booking to WhatsApp</span>
@@ -1517,7 +1517,7 @@
     const BOOKING_MODE = 'INSTANT_100';
 
     // Core constants
-    const WHATSAPP_NUMBER_INTL = '601131502826';
+    const WHATSAPP_NUMBER_INTL = '60000000000';
     const REFUNDABLE_DEPOSIT_RM = 100;
     const FLEX_RATE_MULTIPLIER = 1.15;
 
@@ -3020,7 +3020,7 @@
           </div>` : ''}
       `;
 
-      // Build pre-filled WhatsApp ticket to +60 11-3150 2826
+      // Build pre-filled WhatsApp ticket to +60 00-000 0000
       const ticketText = buildBookingSummaryText(v);
       const waLink = document.getElementById('voucherWhatsappLink');
       waLink.href = `https://wa.me/${WHATSAPP_NUMBER_INTL}?text=${encodeURIComponent(ticketText)}`;
@@ -3146,7 +3146,7 @@
 
       ctx.fillStyle = '#435861';
       ctx.font = '16px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText('WhatsApp: +60 11-3150 2826 · Interactive Web Demo crafted by @_HSTUDIO24', 56, 1055);
+      ctx.fillText('WhatsApp: +60 00-000 0000 · Interactive Web Demo crafted by @_HSTUDIO24', 56, 1055);
 
       const link = document.createElement('a');
       link.download = `${v.bookingId}-Tampat-Do-Aman.png`;
