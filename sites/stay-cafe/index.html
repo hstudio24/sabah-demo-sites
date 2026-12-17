@@ -1,0 +1,3153 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>STAY CAFE · Neighborhood Café in Penampang, Sabah</title>
+  <meta name="description" content="Warm, family-friendly neighborhood counter-service café at Lido Plaza, Penampang, Sabah. All-day breakfast, brunch, comfort lunch plates, burnt cheesecake, coffee and loose-leaf tea." />
+
+  <!-- Google Fonts: Fraunces (headings), DM Sans (body), Noto Sans SC (Chinese) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF3E6',
+            card: '#FFFAF0',
+            tint: '#EFE3CC',
+            border: '#DCCDB0',
+            roast: '#3B2B20',
+            muted: '#645240',       /* >= 5.2:1 contrast on #FAF3E6 & #FFFAF0 */
+            primary: '#764E30',     /* >= 5.3:1 contrast with #FFFAF0 white text */
+            primaryHover: '#5E3D24',
+            sage: '#4A5E38',        /* >= 5.4:1 contrast with #FFFAF0 & #E4EAD6 */
+            lightSage: '#E4EAD6'
+          },
+          fontFamily: {
+            display: ['Fraunces', 'Noto Sans SC', 'Georgia', 'serif'],
+            sans: ['DM Sans', 'Noto Sans SC', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(59, 43, 32, 0.10)',
+            card: '0 4px 20px -4px rgba(59, 43, 32, 0.07)',
+            float: '0 12px 32px -6px rgba(59, 43, 32, 0.22)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base typography & accessibility */
+    body {
+      background-color: #FAF3E6;
+      color: #3B2B20;
+      font-family: 'DM Sans', 'Noto Sans SC', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fraunces', 'Noto Sans SC', Georgia, serif;
+    }
+
+    /* Warm subtle photo treatment without heavy filters */
+    .photo-warm-wrap {
+      position: relative;
+      background-color: #EFE3CC;
+      overflow: hidden;
+    }
+    .photo-warm-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(250, 243, 230, 0.06) 0%, rgba(118, 78, 48, 0.08) 100%);
+      pointer-events: none;
+    }
+
+    /* Scroll reveal animation (disabled when prefers-reduced-motion is enabled) */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF3E6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #DCCDB0;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #8B5E3C;
+    }
+
+    /* Hide scrollbar on horizontal category pills while preserving scroll */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style id="refine-css">
+:root{--mn-bg:rgba(255,250,240,.92);--mn-border:#DCCDB0;--mn-shadow:0 12px 32px -6px rgba(59,43,32,.22);--mn-pill:#764E30;--mn-text:#645240;--mn-active:#FFFAF0;--vs-bg:#FFFAF0;--vs-text:#3B2B20;--vs-muted:#645240;--vs-border:#DCCDB0;--vs-tint:#FAF3E6;--vs-soft:#E4EAD6;--vs-sel:#4A5E38;--vs-accent:#764E30;--vs-accent-hover:#5E3D24;--vs-accent-text:#FFFAF0;--vs-display:'Fraunces','Noto Sans SC',Georgia,serif;}
+/* ================= REFINEMENT PATCH ================= */
+/* 1. No sideways swipe: clip overflow on the root without creating a scroll container (keeps sticky header working) */
+html { overflow-x: hidden; }
+body { overflow-x: visible; }
+@supports (overflow: clip) {
+  html, body { overflow-x: clip; }
+}
+html, body { max-width: 100%; overscroll-behavior-x: none; }
+.no-scrollbar { overscroll-behavior-x: contain; touch-action: pan-x pan-y; }
+#menu, #reserve, #events, #location { scroll-margin-top: 5rem; }
+
+/* 2. Floating bottom nav */
+#mnav {
+  position: fixed; left: 12px; right: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  z-index: 40; padding: 6px; border-radius: 9999px;
+  background: var(--mn-bg); border: 1px solid var(--mn-border); box-shadow: var(--mn-shadow);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2);
+  max-width: 440px; margin-inline: auto;
+}
+@media (min-width: 768px) { #mnav { display: none; } }
+#mnav .mn-track { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#mnav .mn-pill {
+  position: absolute; top: 0; bottom: 0; left: 0; width: 0; border-radius: 9999px;
+  background: var(--mn-pill); box-shadow: 0 6px 14px -6px var(--mn-pill);
+  transform: translate3d(0, 0, 0); will-change: transform, width; pointer-events: none;
+  transition: transform .5s cubic-bezier(.22, 1, .36, 1), width .5s cubic-bezier(.22, 1, .36, 1);
+}
+#mnav .mn-item {
+  position: relative; z-index: 1; min-height: 50px; padding: 7px 0 6px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  border: 0; background: none; border-radius: 9999px; cursor: pointer; text-decoration: none;
+  font: inherit; font-size: 11px; font-weight: 700; line-height: 1.1; letter-spacing: .01em;
+  color: var(--mn-text); -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  transition: color .3s ease, transform .18s ease;
+}
+#mnav .mn-item:active { transform: scale(.93); }
+#mnav .mn-item:focus-visible { outline: 2px solid var(--mn-pill); outline-offset: 2px; }
+#mnav .mn-item.is-active { color: var(--mn-active); }
+#mnav .mn-ico { position: relative; display: block; line-height: 0; }
+#mnav .mn-ico > svg { width: 20px; height: 20px; transition: transform .45s cubic-bezier(.34, 1.56, .64, 1); }
+#mnav .mn-item.is-active .mn-ico > svg { transform: translateY(-1px) scale(1.1); }
+#mnav .mn-ico .mn-badge, #mnav .mn-ico #mobileBagBadge, #mnav .mn-ico #mobile-bag-badge, #mnav .mn-ico #mobileBagCount {
+  position: absolute !important; top: -6px; right: -10px; left: auto; margin: 0;
+}
+#mnav .mn-ico .mn-badge[hidden] { display: none !important; }
+@keyframes mn-bump { 0% { transform: scale(1); } 40% { transform: scale(1.45); } 100% { transform: scale(1); } }
+#mnav .mn-bump { animation: mn-bump .45s ease; }
+
+/* 3. Variant picker (bottom sheet on phones, centred card on larger screens) */
+html.vs-lock { overflow: hidden; }
+.vs { position: fixed; inset: 0; z-index: 60; overflow: hidden; visibility: hidden; pointer-events: none; transition: visibility 0s linear .35s; }
+.vs.is-open { visibility: visible; pointer-events: auto; transition-delay: 0s; }
+.vs-backdrop { position: absolute; inset: 0; background: rgba(28, 20, 14, .5); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); opacity: 0; transition: opacity .3s ease; }
+.vs.is-open .vs-backdrop { opacity: 1; }
+.vs-sheet {
+  position: absolute; left: 0; right: 0; bottom: 0; margin-inline: auto; width: 100%; max-width: 480px;
+  max-height: 88vh; max-height: 88dvh; display: flex; flex-direction: column;
+  background: var(--vs-bg); color: var(--vs-text); border: 1px solid var(--vs-border); border-bottom: 0;
+  border-radius: 28px 28px 0 0; box-shadow: 0 -20px 50px -12px rgba(28, 20, 14, .35);
+  transform: translate3d(0, 100%, 0); transition: transform .38s cubic-bezier(.22, 1, .36, 1);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.vs.is-open .vs-sheet { transform: translate3d(0, 0, 0); }
+@media (min-width: 640px) {
+  .vs-sheet { bottom: auto; top: 50%; border-radius: 28px; border-bottom: 1px solid var(--vs-border); max-height: 85vh;
+    transform: translate3d(0, calc(-50% + 24px), 0) scale(.96); opacity: 0; transition: transform .35s cubic-bezier(.22, 1, .36, 1), opacity .25s ease; }
+  .vs.is-open .vs-sheet { transform: translate3d(0, -50%, 0) scale(1); opacity: 1; }
+}
+.vs-grab { width: 42px; height: 4px; border-radius: 9999px; background: var(--vs-border); margin: 10px auto 2px; flex: none; }
+@media (min-width: 640px) { .vs-grab { display: none; } }
+.vs-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 14px 20px 4px; flex: none; }
+.vs-kicker { margin: 0 0 2px; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--vs-muted); }
+.vs-title { margin: 0; font-family: var(--vs-display); font-size: 21px; line-height: 1.25; font-weight: 700; color: var(--vs-text); }
+.vs-x { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 9999px; border: 1px solid var(--vs-border); background: var(--vs-tint); color: var(--vs-text); cursor: pointer; transition: background .2s; }
+.vs-x:hover { background: var(--vs-soft); }
+.vs-x svg { width: 16px; height: 16px; }
+.vs-desc { margin: 4px 20px 0; font-size: 13px; line-height: 1.5; color: var(--vs-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; flex: none; }
+.vs-groups { padding: 14px 20px 6px; overflow-y: auto; overscroll-behavior: contain; flex: 1 1 auto; min-height: 0; }
+.vs-group + .vs-group { margin-top: 16px; }
+.vs-glabel { margin: 0 0 8px; font-size: 12px; font-weight: 800; color: var(--vs-text); letter-spacing: .02em; }
+.vs-opts { display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.vs-opts.is-list { grid-template-columns: 1fr; }
+.vs-opt {
+  position: relative; display: flex; align-items: center; gap: 10px; text-align: left; width: 100%;
+  padding: 12px 14px; border-radius: 16px; border: 1.5px solid var(--vs-border); background: var(--vs-tint);
+  color: var(--vs-text); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+  transition: border-color .2s, background .2s, transform .15s, box-shadow .2s; -webkit-tap-highlight-color: transparent;
+}
+.vs-opt:active { transform: scale(.98); }
+.vs-opt:focus-visible { outline: 2px solid var(--vs-sel); outline-offset: 2px; }
+.vs-opt[aria-checked="true"] { border-color: var(--vs-sel); background: var(--vs-soft); box-shadow: 0 0 0 1px var(--vs-sel) inset; }
+.vs-ico { flex: none; width: 34px; height: 34px; border-radius: 12px; display: grid; place-items: center; background: var(--vs-bg); border: 1px solid var(--vs-border); color: var(--vs-sel); }
+.vs-ico svg { width: 18px; height: 18px; }
+.vs-olabel { flex: 1 1 auto; min-width: 0; line-height: 1.25; }
+.vs-oprice { display: block; margin-top: 2px; font-size: 12px; font-weight: 700; color: var(--vs-muted); }
+.vs-check { flex: none; width: 20px; height: 20px; border-radius: 9999px; border: 1.5px solid var(--vs-border); display: grid; place-items: center; color: transparent; background: var(--vs-bg); transition: all .2s; }
+.vs-check svg { width: 12px; height: 12px; }
+.vs-opt[aria-checked="true"] .vs-check { background: var(--vs-sel); border-color: var(--vs-sel); color: var(--vs-bg); }
+.vs-foot { padding: 12px 20px 18px; flex: none; border-top: 1px solid var(--vs-border); background: var(--vs-bg); }
+.vs-cta {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 15px 22px; border: 0; border-radius: 9999px; cursor: pointer; font: inherit; font-size: 15px; font-weight: 800;
+  background: var(--vs-accent); color: var(--vs-accent-text); box-shadow: 0 10px 22px -10px var(--vs-accent);
+  transition: background .2s, transform .15s;
+}
+.vs-cta:hover { background: var(--vs-accent-hover); }
+.vs-cta:active { transform: scale(.98); }
+.vs-cta:focus-visible { outline: 2px solid var(--vs-sel); outline-offset: 3px; }
+.vs-cta-l { display: inline-flex; align-items: center; gap: 8px; }
+.vs-cta-l svg { width: 18px; height: 18px; }
+
+@media (prefers-reduced-motion: reduce) {
+  #mnav .mn-pill, #mnav .mn-item, #mnav .mn-ico > svg, .vs-sheet, .vs-backdrop, .vs-opt { transition: none !important; }
+  #mnav .mn-bump { animation: none; }
+}
+
+</style>
+</head>
+<body class="bg-cream text-roast selection:bg-lightSage selection:text-roast pb-24 md:pb-0">
+
+  <div style="background:#fff3cd;color:#664d03;padding:8px 16px;text-align:center;font:600 13px/1.4 system-ui,sans-serif">DEMO ONLY: design preview, not the official website. No payments are accepted here.</div>
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-border/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <a href="#top" class="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-full pr-2">
+        <span class="w-10 h-10 rounded-full bg-primary text-card font-display font-bold text-xl hidden min-[380px]:flex items-center justify-center shadow-sm group-hover:bg-primaryHover transition-colors">
+          S.
+        </span>
+        <span class="font-display font-semibold text-base min-[380px]:text-lg sm:text-xl tracking-tight text-roast whitespace-nowrap" id="headerBrandName">
+          STAY CAFE
+        </span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-7 text-sm font-medium text-muted">
+        <a href="#menu" data-i18n="navMenu" class="hover:text-roast transition-colors py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">Menu</a>
+        <a href="#reserve" data-i18n="navReserve" class="hover:text-roast transition-colors py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">Reservations &amp; Cakes</a>
+        <a href="#location" data-i18n="navLocation" class="hover:text-roast transition-colors py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">Location</a>
+      </nav>
+
+      <!-- Right Controls: Language Switcher + Order Bag -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Language Switcher -->
+        <div role="group" aria-label="Language switcher" class="inline-flex items-center bg-tint/80 border border-border rounded-full p-0.5 text-xs font-semibold">
+          <button type="button" data-lang="en" class="lang-btn whitespace-nowrap px-2 sm:px-2.5 py-1 rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">EN</button>
+          <button type="button" data-lang="zh" class="lang-btn whitespace-nowrap px-2 sm:px-2.5 py-1 rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">中文</button>
+          <button type="button" data-lang="ms" class="lang-btn whitespace-nowrap px-2 sm:px-2.5 py-1 rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">BM</button>
+        </div>
+
+        <!-- Order Bag Button -->
+        <button type="button" id="openBagHeaderBtn" aria-label="Open Order Bag"
+          class="inline-flex items-center gap-2 bg-primary hover:bg-primaryHover text-card text-sm font-semibold px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full shadow-sm transition-all active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="hidden sm:inline" data-i18n="orderBag">Order Bag</span>
+          <span id="headerBagBadge" class="inline-flex items-center justify-center min-w-[1.35rem] h-5 px-1.5 text-xs font-bold rounded-full bg-card text-primary">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="pt-5 pb-12 sm:pt-8 sm:pb-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <!-- Framed Full-Width Landscape Hero Card -->
+        <div class="relative rounded-3xl overflow-hidden shadow-soft border border-border bg-roast min-h-[470px] sm:min-h-[530px] flex flex-col justify-end">
+          <!-- Hero Background Image -->
+          <img
+            id="heroImg"
+            src=""
+            alt="Big breakfast platter with latte and slice of burnt cheesecake on a warm wooden café table at STAY CAFE"
+            width="1600"
+            height="1000"
+            class="absolute inset-0 w-full h-full object-cover object-center"
+          />
+          <!-- Fallback block if image fails -->
+          <div id="heroImgFallback" class="hidden absolute inset-0 bg-tint flex items-center justify-center p-6 text-center">
+            <span class="font-display text-2xl text-roast/70">STAY CAFE · Penampang</span>
+          </div>
+
+          <!-- Dark-brown warm gradient scrim ensuring >= 4.5:1 text contrast -->
+          <div class="absolute inset-0 bg-gradient-to-t from-[#231811]/95 via-[#2C1E16]/75 to-[#3B2B20]/30 pointer-events-none"></div>
+          <div class="absolute inset-0 bg-gradient-to-r from-[#231811]/85 via-[#2C1E16]/45 to-transparent pointer-events-none"></div>
+
+          <!-- Hero Content -->
+          <div class="relative z-10 p-6 sm:p-10 lg:p-14 max-w-2xl text-card">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-card/15 backdrop-blur-md border border-card/25 text-xs sm:text-sm font-medium text-cream mb-4">
+              <span class="w-2 h-2 rounded-full bg-lightSage"></span>
+              <span data-i18n="heroBadge">Family-friendly neighborhood café</span>
+            </div>
+
+            <h1 data-i18n="heroTitle" class="font-display text-3xl sm:text-5xl lg:text-[3.25rem] font-semibold leading-[1.14] tracking-tight text-card mb-4">
+              Warm breakfasts, comfort plates &amp; melt-in-your-mouth cakes.
+            </h1>
+
+            <p data-i18n="heroSubtitle" class="text-base sm:text-lg text-cream/95 leading-relaxed mb-7 max-w-xl">
+              Choose what you like, send your order on WhatsApp, and we will confirm it with you.
+            </p>
+
+            <!-- Hero CTAs -->
+            <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+              <a href="#menu" 
+                class="inline-flex items-center justify-center gap-2 bg-card text-roast hover:bg-cream font-semibold text-sm sm:text-base px-6 py-3.5 rounded-full shadow-md transition-all active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-roast focus-visible:ring-card">
+                <span data-i18n="heroCtaMenu">Explore Menu</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+                </svg>
+              </a>
+              <a href="#reserve" data-i18n="heroCtaReserve"
+                class="inline-flex items-center justify-center gap-2 bg-primary/90 hover:bg-primary text-card border border-card/30 backdrop-blur-sm font-semibold text-sm sm:text-base px-6 py-3.5 rounded-full transition-all active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-roast focus-visible:ring-card">
+                Reserve a Table
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Info Strip: Today's Hours, Address, WhatsApp & 4 Highlight Badges -->
+        <div class="mt-5 bg-card border border-border rounded-3xl p-4 sm:p-6 shadow-card">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pb-4 border-b border-border/80 text-sm">
+            <!-- Today's Opening Hours -->
+            <div class="flex items-start gap-3">
+              <div class="w-9 h-9 rounded-full bg-lightSage text-sage flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                </svg>
+              </div>
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="font-semibold text-roast" data-i18n="todayHoursLabel">Today's Hours</span>
+                  <span id="openStatusPill" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-lightSage text-sage">Open</span>
+                </div>
+                <p id="todayHoursText" class="text-muted mt-0.5 font-medium">10:00 AM – 6:00 PM</p>
+              </div>
+            </div>
+
+            <!-- Address -->
+            <div class="flex items-start gap-3">
+              <div class="w-9 h-9 rounded-full bg-tint text-primary flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+                </svg>
+              </div>
+              <div>
+                <span class="font-semibold text-roast block" data-i18n="heroAddressTitle">Lido Plaza, Penampang</span>
+                <a href="#location" class="text-muted hover:text-primary underline decoration-border underline-offset-2 text-xs sm:text-sm mt-0.5 inline-block">
+                  Lot 11-0, Ground Floor, Jalan Kobusak, 88300
+                </a>
+              </div>
+            </div>
+
+            <!-- WhatsApp -->
+            <div class="flex items-start gap-3">
+              <div class="w-9 h-9 rounded-full bg-lightSage text-sage flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+              </div>
+              <div>
+                <span class="font-semibold text-roast block" data-i18n="whatsappLabel">WhatsApp Orders &amp; Enquiries</span>
+                <a id="heroWaLink" href="https://wa.me/60000000000" target="_blank" rel="noopener noreferrer"
+                   class="text-sage hover:underline font-semibold text-sm mt-0.5 inline-block">
+                  +60 00-000 0000
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 Highlight Badges -->
+          <div class="pt-4 flex flex-wrap items-center gap-2" id="heroHighlights"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MENU SECTION ==================== -->
+    <section id="menu" class="py-12 sm:py-16 scroll-mt-20 reveal">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <!-- Section Heading -->
+        <div class="max-w-2xl mb-7">
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-sage bg-lightSage px-3 py-1 rounded-full mb-3" data-i18n="menuEyebrow">
+            All-Day Kitchen &amp; Counter
+          </span>
+          <h2 data-i18n="menuTitle" class="font-display text-3xl sm:text-4xl font-semibold text-roast tracking-tight">
+            Our Café Menu
+          </h2>
+          <p data-i18n="menuSubtitle" class="text-muted text-base sm:text-lg mt-2.5 leading-relaxed">
+            Choose an option, add it to your Order Bag, and send your order to us on WhatsApp.
+          </p>
+          <p data-i18n="demoPricesNote" class="text-xs text-muted/90 mt-1.5 italic">
+            Sample prices for demo only.
+          </p>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div role="tablist" aria-label="Menu categories" id="categoryTabs"
+             class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-8">
+          <!-- Populated dynamically by JS -->
+        </div>
+
+        <!-- Menu Cards Grid -->
+        <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== RESERVATIONS & WHOLE CAKES SECTION ==================== -->
+    <section id="reserve" class="py-12 sm:py-16 scroll-mt-20 reveal">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="bg-card border border-border rounded-3xl overflow-hidden shadow-soft grid grid-cols-1 lg:grid-cols-12">
+          <!-- Supporting Photo Column -->
+          <div class="lg:col-span-5 relative min-h-[260px] lg:min-h-full photo-warm-wrap">
+            <img
+              id="reserveImg"
+              src=""
+              alt="Slice of creamy burnt cheesecake and warm café table setting for family gatherings"
+              width="800"
+              height="1000"
+              loading="lazy"
+              class="w-full h-full object-cover object-center"
+            />
+            <div id="reserveImgFallback" class="hidden w-full h-full min-h-[260px] bg-tint flex items-center justify-center p-6 text-center">
+              <span class="font-display text-xl text-roast/75">STAY CAFE · Table &amp; Whole Cakes</span>
+            </div>
+            <div class="absolute inset-x-0 bottom-0 p-6 bg-gradient-to-t from-[#231811]/85 via-[#231811]/45 to-transparent text-card z-10">
+              <p class="font-display text-lg sm:text-xl font-semibold" data-i18n="reservePhotoCaption">
+                Gather around the table or pre-order a whole cake.
+              </p>
+              <p class="text-xs sm:text-sm text-cream/90 mt-1" data-i18n="reservePhotoSub">
+                Sun–Wed 10:00 AM – 6:00 PM · Thu–Sat 10:00 AM – 9:00 PM
+              </p>
+            </div>
+          </div>
+
+          <!-- Form Column -->
+          <div class="lg:col-span-7 p-6 sm:p-10">
+            <span class="inline-block text-xs font-bold uppercase tracking-wider text-primary bg-tint px-3 py-1 rounded-full mb-3" data-i18n="reserveEyebrow">
+              Plan Ahead
+            </span>
+            <h2 data-i18n="reserveTitle" class="font-display text-2xl sm:text-3xl font-semibold text-roast tracking-tight">
+              Table Reservation &amp; Whole Cake Enquiry
+            </h2>
+            <p data-i18n="reserveSubtitle" class="text-muted text-sm sm:text-base mt-2 mb-6">
+              Let us know your preferred date and time, and send your request directly to our team on WhatsApp.
+            </p>
+
+            <form id="reserveForm" novalidate class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- Name* -->
+                <div>
+                  <label for="resName" class="block text-sm font-semibold text-roast mb-1.5">
+                    <span data-i18n="fieldName">Your Name</span> <span class="text-primary">*</span>
+                  </label>
+                  <input type="text" id="resName" required
+                    data-i18n-placeholder="placeholderName"
+                    placeholder="e.g. Mei Ling"
+                    class="w-full px-4 py-2.5 rounded-2xl bg-cream border border-border text-roast placeholder:text-muted/60 text-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20" />
+                </div>
+
+                <!-- Phone* -->
+                <div>
+                  <label for="resPhone" class="block text-sm font-semibold text-roast mb-1.5">
+                    <span data-i18n="fieldPhone">WhatsApp / Phone Number</span> <span class="text-primary">*</span>
+                  </label>
+                  <input type="tel" id="resPhone" required
+                    data-i18n-placeholder="placeholderPhone"
+                    placeholder="e.g. 012-345 6789"
+                    class="w-full px-4 py-2.5 rounded-2xl bg-cream border border-border text-roast placeholder:text-muted/60 text-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20" />
+                </div>
+              </div>
+
+              <!-- Request Type* -->
+              <div>
+                <label for="resType" class="block text-sm font-semibold text-roast mb-1.5">
+                  <span data-i18n="fieldRequestType">Request Type</span> <span class="text-primary">*</span>
+                </label>
+                <select id="resType"
+                  class="w-full px-4 py-2.5 rounded-2xl bg-cream border border-border text-roast text-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20">
+                  <option value="table" data-i18n="reqTypeTable">Family Table Reservation</option>
+                  <option value="cake" data-i18n="reqTypeCake">Whole Cake Pre-Order</option>
+                  <option value="gathering" data-i18n="reqTypeGathering">Small Gathering</option>
+                </select>
+              </div>
+
+              <!-- Date & Time -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="resDate" class="block text-sm font-semibold text-roast mb-1.5">
+                    <span data-i18n="fieldDate">Preferred Date</span> <span class="text-primary">*</span>
+                  </label>
+                  <input type="date" id="resDate" required
+                    class="w-full px-4 py-2.5 rounded-2xl bg-cream border border-border text-roast text-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20" />
+                  <p id="resDateHint" class="text-xs text-muted mt-1"></p>
+                </div>
+
+                <div>
+                  <label for="resTime" class="block text-sm font-semibold text-roast mb-1.5">
+                    <span data-i18n="fieldTime">Preferred Time</span> <span class="text-primary">*</span>
+                  </label>
+                  <input type="time" id="resTime" required value="12:00"
+                    class="w-full px-4 py-2.5 rounded-2xl bg-cream border border-border text-roast text-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20" />
+                  <p id="resTimeHint" class="text-xs text-muted mt-1"></p>
+                </div>
+              </div>
+
+              <!-- Dynamic Guests / Cake Size Field -->
+              <div>
+                <label for="resDetail" id="resDetailLabel" class="block text-sm font-semibold text-roast mb-1.5" data-i18n="fieldGuests">
+                  Number of Guests
+                </label>
+                <input type="text" id="resDetail"
+                  data-i18n-placeholder="placeholderGuests"
+                  placeholder="e.g. 4 adults, 1 baby chair"
+                  class="w-full px-4 py-2.5 rounded-2xl bg-cream border border-border text-roast placeholder:text-muted/60 text-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20" />
+              </div>
+
+              <!-- Notes -->
+              <div>
+                <label for="resNotes" class="block text-sm font-semibold text-roast mb-1.5" data-i18n="fieldNotes">
+                  Notes (optional)
+                </label>
+                <textarea id="resNotes" rows="2"
+                  data-i18n-placeholder="placeholderResNotes"
+                  placeholder="Any special requests, high chair, or cake message..."
+                  class="w-full px-4 py-2.5 rounded-2xl bg-cream border border-border text-roast placeholder:text-muted/60 text-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"></textarea>
+              </div>
+
+              <!-- Validation Feedback -->
+              <p id="resError" role="alert" class="hidden text-xs font-semibold text-[#8F2D22] bg-[#FBEAE8] border border-[#E5B8B2] px-3.5 py-2.5 rounded-2xl"></p>
+
+              <!-- Submit Button -->
+              <div class="pt-1">
+                <button type="submit"
+                  class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-sage hover:bg-[#3C4D2D] text-card font-semibold text-sm sm:text-base px-7 py-3.5 rounded-full shadow-sm transition-all active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-sage">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                  </svg>
+                  <span data-i18n="sendViaWhatsApp">Send via WhatsApp</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LOCATION & HOURS SECTION ==================== -->
+    <section id="location" class="py-12 sm:py-16 scroll-mt-20 reveal">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Address & Pickup Note Card -->
+          <div class="lg:col-span-7 bg-card border border-border rounded-3xl p-6 sm:p-9 shadow-card flex flex-col justify-between">
+            <div>
+              <span class="inline-block text-xs font-bold uppercase tracking-wider text-sage bg-lightSage px-3 py-1 rounded-full mb-3" data-i18n="locationEyebrow">
+                Visit Us in Penampang
+              </span>
+              <h2 data-i18n="locationTitle" class="font-display text-2xl sm:text-3xl font-semibold text-roast tracking-tight">
+                Find STAY CAFE
+              </h2>
+
+              <p class="text-base sm:text-lg font-medium text-roast mt-4 leading-relaxed">
+                Lido Plaza, Lot 11-0, Ground Floor, Jalan Kobusak, Penampang 88300, Sabah
+              </p>
+
+              <!-- Pickup Note Box -->
+              <div class="mt-5 p-4 rounded-2xl bg-tint/70 border border-border flex items-start gap-3">
+                <div class="w-8 h-8 rounded-full bg-card text-primary flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
+                  </svg>
+                </div>
+                <p data-i18n="pickupNote" class="text-sm text-roast leading-relaxed">
+                  Takeout / self-pickup: collect at the counter, Lido Plaza, Ground Floor, Lot 11-0.
+                </p>
+              </div>
+
+              <!-- 4 Highlight Badges -->
+              <div class="mt-6 flex flex-wrap gap-2" id="locationHighlights"></div>
+            </div>
+
+            <div class="mt-7 pt-5 border-t border-border/80 flex flex-wrap items-center gap-3">
+              <a href="https://www.google.com/maps/search/?api=1&query=Lido+Plaza+Jalan+Kobusak+Penampang+88300+Sabah"
+                 target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 bg-primary hover:bg-primaryHover text-card text-sm font-semibold px-5 py-3 rounded-full shadow-sm transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+                </svg>
+                <span data-i18n="googleMapsBtn">Open in Google Maps</span>
+              </a>
+
+              <a id="locationWaBtn" href="https://wa.me/60000000000" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 bg-cream hover:bg-tint text-roast border border-border text-sm font-semibold px-5 py-3 rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span>WhatsApp: +60 00-000 0000</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Opening Hours Card -->
+          <div class="lg:col-span-5 bg-card border border-border rounded-3xl p-6 sm:p-9 shadow-card flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <h3 data-i18n="hoursTitle" class="font-display text-xl sm:text-2xl font-semibold text-roast">
+                  Opening Hours
+                </h3>
+                <span id="hoursCardStatusBadge" class="text-xs font-semibold px-3 py-1 rounded-full bg-lightSage text-sage">
+                  Open Today
+                </span>
+              </div>
+
+              <div class="divide-y divide-border/80 text-sm">
+                <div id="rowSunWed" class="py-3.5 px-3 rounded-xl flex items-center justify-between gap-2 transition-colors">
+                  <span class="font-semibold text-roast" data-i18n="daysSunWed">Sunday – Wednesday</span>
+                  <span class="font-medium text-muted">10:00 AM – 6:00 PM</span>
+                </div>
+                <div id="rowThuSat" class="py-3.5 px-3 rounded-xl flex items-center justify-between gap-2 transition-colors">
+                  <span class="font-semibold text-roast" data-i18n="daysThuSat">Thursday – Saturday</span>
+                  <span class="font-medium text-muted">10:00 AM – 9:00 PM</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-border/80 text-xs sm:text-sm text-muted leading-relaxed">
+              <p data-i18n="hoursFooterNote">
+                Counter-service &amp; takeout available throughout opening hours. Whole cake pre-orders require at least 2 days' notice.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-border bg-tint/55 mt-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-border/80">
+        <!-- Brand & Tagline -->
+        <div>
+          <div class="flex items-center gap-2.5 mb-3">
+            <span class="w-9 h-9 rounded-full bg-primary text-card font-display font-bold text-lg flex items-center justify-center">S.</span>
+            <span class="font-display font-semibold text-lg text-roast">STAY CAFE</span>
+          </div>
+          <p data-i18n="footerTagline" class="text-sm font-medium text-roast mb-3">
+            Order easily on WhatsApp.
+          </p>
+          <div class="flex flex-wrap gap-1.5" id="footerHighlights"></div>
+        </div>
+
+        <!-- Address & Directions -->
+        <div class="text-sm space-y-2">
+          <h4 data-i18n="footerVisitTitle" class="font-semibold text-roast">Address &amp; Directions</h4>
+          <p class="text-muted leading-relaxed">
+            Lido Plaza, Lot 11-0, Ground Floor, Jalan Kobusak, Penampang 88300, Sabah
+          </p>
+          <div class="pt-1 flex flex-wrap items-center gap-4">
+            <a href="https://www.google.com/maps/search/?api=1&query=Lido+Plaza+Jalan+Kobusak+Penampang+88300+Sabah"
+               target="_blank" rel="noopener noreferrer"
+               data-i18n="googleMapsBtn"
+               class="text-primary hover:underline font-semibold">
+              Open in Google Maps
+            </a>
+            <!-- Instagram link hidden automatically while CONFIG.INSTAGRAM is empty -->
+            <a id="footerInstagramLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden text-primary hover:underline font-semibold">
+              Instagram
+            </a>
+          </div>
+        </div>
+
+        <!-- Hours & WhatsApp -->
+        <div class="text-sm space-y-2">
+          <h4 data-i18n="hoursTitle" class="font-semibold text-roast">Opening Hours</h4>
+          <p class="text-muted"><span data-i18n="daysSunWedShort">Sun–Wed</span>: 10:00 AM – 6:00 PM</p>
+          <p class="text-muted"><span data-i18n="daysThuSatShort">Thu–Sat</span>: 10:00 AM – 9:00 PM</p>
+          <p class="pt-1">
+            <span class="text-muted">WhatsApp: </span>
+            <a id="footerWaLink" href="https://wa.me/60000000000" target="_blank" rel="noopener noreferrer"
+               class="font-semibold text-sage hover:underline">
+              +60 00-000 0000
+            </a>
+          </p>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright & Credit -->
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted">
+        <p>© <span id="copyrightYear">2026</span> STAY CAFE Penampang. <span data-i18n="allRightsReserved">All rights reserved.</span></p>
+        <p class="font-medium text-roast/80">Interactive Web Demo crafted by @_HSTUDIO24</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MOBILE FLOATING GLASS BOTTOM NAV ==================== -->
+  <nav id="mnav" aria-label="Mobile quick navigation">
+    <div class="mn-track">
+      <span class="mn-pill" aria-hidden="true"></span>
+      <a href="#menu" class="mn-item" data-target="menu">
+        <span class="mn-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></span>
+        <span data-i18n="mobileMenu">Menu</span>
+      </a>
+      <a href="#reserve" class="mn-item" data-target="reserve">
+        <span class="mn-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+        <span data-i18n="mobileReserve">Reserve</span>
+      </a>
+      <button type="button" class="mn-item" data-target="bag" aria-haspopup="dialog">
+        <span class="mn-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span id="mobileBagBadge" class="hidden mn-badge min-w-[1rem] h-4 px-1 text-[10px] font-bold rounded-full bg-primary text-card flex items-center justify-center">0</span></span>
+        <span data-i18n="mobileBag">Bag</span>
+      </button>
+      <a href="#location" class="mn-item" data-target="location">
+        <span class="mn-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+        <span data-i18n="mobileLocation">Location</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- ==================== SLIDE-OVER ORDER BAG DRAWER ==================== -->
+  <div id="bagDrawerOverlay" class="fixed inset-0 z-50 hidden" aria-hidden="true">
+    <!-- Backdrop -->
+    <div id="bagBackdrop" class="fixed inset-0 bg-[#231811]/55 backdrop-blur-xs transition-opacity opacity-0"></div>
+
+    <!-- Drawer Panel -->
+    <aside id="bagDrawerPanel" role="dialog" aria-modal="true" aria-labelledby="bagDrawerTitle"
+           class="fixed inset-y-0 right-0 w-full max-w-md bg-cream border-l border-border shadow-2xl flex flex-col transform translate-x-full transition-transform duration-300 ease-out">
+      <!-- Drawer Header -->
+      <div class="px-5 py-4 bg-card border-b border-border flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <h2 id="bagDrawerTitle" data-i18n="orderBag" class="font-display text-xl font-semibold text-roast">Order Bag</h2>
+          <span id="drawerCountPill" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-tint text-roast">0</span>
+        </div>
+        <button type="button" id="closeBagBtn" aria-label="Close Order Bag"
+                class="w-9 h-9 rounded-full bg-cream hover:bg-tint border border-border flex items-center justify-center text-roast transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Drawer Scrollable Body -->
+      <div class="flex-1 overflow-y-auto p-5 space-y-6">
+        <!-- Bag Items Container -->
+        <div id="bagItemsList" class="space-y-3"></div>
+
+        <!-- Checkout Form (shown when bag has items) -->
+        <div id="bagCheckoutSection" class="hidden space-y-5 pt-2 border-t border-border">
+          <!-- Order Notes -->
+          <div>
+            <label for="orderNotes" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5" data-i18n="orderNotesLabel">
+              Order Notes (optional)
+            </label>
+            <input type="text" id="orderNotes"
+              data-i18n-placeholder="orderNotesPlaceholder"
+              placeholder="Less ice, extra cutlery, or pickup time..."
+              class="w-full px-3.5 py-2.5 rounded-2xl bg-card border border-border text-sm text-roast placeholder:text-muted/60 focus:outline-none focus:border-primary" />
+          </div>
+
+          <!-- Customer Details -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="custName" class="block text-xs font-semibold text-roast mb-1">
+                <span data-i18n="fieldName">Your Name</span> <span class="text-primary">*</span>
+              </label>
+              <input type="text" id="custName" required
+                data-i18n-placeholder="placeholderName"
+                placeholder="e.g. Mei Ling"
+                class="w-full px-3.5 py-2.5 rounded-2xl bg-card border border-border text-sm text-roast placeholder:text-muted/60 focus:outline-none focus:border-primary" />
+            </div>
+            <div>
+              <label for="custPhone" class="block text-xs font-semibold text-roast mb-1">
+                <span data-i18n="fieldWhatsApp">WhatsApp Number</span> <span class="text-primary">*</span>
+              </label>
+              <input type="tel" id="custPhone" required
+                data-i18n-placeholder="placeholderPhone"
+                placeholder="e.g. 012-345 6789"
+                class="w-full px-3.5 py-2.5 rounded-2xl bg-card border border-border text-sm text-roast placeholder:text-muted/60 focus:outline-none focus:border-primary" />
+            </div>
+          </div>
+
+          <!-- Fulfillment Method -->
+          <div>
+            <span class="block text-xs font-semibold uppercase tracking-wider text-muted mb-2" data-i18n="fulfillmentLabel">
+              Fulfillment Method
+            </span>
+            <div class="grid grid-cols-1 gap-2.5">
+              <!-- Self Pickup (Active) -->
+              <div class="p-3.5 rounded-2xl bg-card border-2 border-primary flex items-center justify-between gap-3">
+                <div>
+                  <p class="text-sm font-semibold text-roast" data-i18n="pickupOptionTitle">Takeout / Self-Pickup at Lido Plaza</p>
+                  <p class="text-xs text-muted mt-0.5" data-i18n="pickupOptionSub">Collect at Ground Floor, Lot 11-0</p>
+                </div>
+                <span class="w-5 h-5 rounded-full bg-primary text-card flex items-center justify-center shrink-0">
+                  <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12"/>
+                  </svg>
+                </span>
+              </div>
+
+              <!-- Rider Delivery (Disabled / Coming Soon) -->
+              <div id="deliveryOptionCard" class="p-3.5 rounded-2xl bg-tint/45 border border-border opacity-75 flex items-center justify-between gap-3 select-none">
+                <div>
+                  <p class="text-sm font-semibold text-muted" data-i18n="deliveryOptionTitle">Rider Delivery</p>
+                  <p class="text-xs text-muted/80 mt-0.5" data-i18n="deliveryOptionSub">Penampang &amp; nearby areas</p>
+                </div>
+                <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-tint text-muted border border-border shrink-0" data-i18n="comingSoon">
+                  Coming Soon
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Payment Method -->
+          <div>
+            <span class="block text-xs font-semibold uppercase tracking-wider text-muted mb-2" data-i18n="paymentMethodLabel">
+              Payment Method
+            </span>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" id="payDuitNowBtn"
+                class="p-3 rounded-2xl text-left border-2 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="block text-sm font-semibold text-roast" data-i18n="payDuitNowTitle">DuitNow / Bank Transfer</span>
+                <span class="block text-[11px] text-muted mt-0.5" data-i18n="payDuitNowSub">Send slip on WhatsApp</span>
+              </button>
+
+              <button type="button" id="payCounterBtn"
+                class="p-3 rounded-2xl text-left border-2 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="block text-sm font-semibold text-roast" data-i18n="payCounterTitle">Pay at Counter</span>
+                <span class="block text-[11px] text-muted mt-0.5" data-i18n="payCounterSub">Pickup only · pay on arrival</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- DuitNow Plan & QR Panel (visible only when DuitNow is selected) -->
+          <div id="duitNowSection" class="space-y-4">
+            <!-- 50% Deposit vs 100% Full Payment -->
+            <div>
+              <span class="block text-xs font-semibold text-roast mb-1.5" data-i18n="paymentPlanLabel">Payment Option</span>
+              <div class="grid grid-cols-2 gap-2 bg-tint/70 p-1 rounded-full border border-border">
+                <button type="button" id="planDepositBtn"
+                  class="py-1.5 px-3 rounded-full text-xs font-semibold transition-colors focus:outline-none">
+                  <span data-i18n="planDeposit">50% Deposit</span>
+                </button>
+                <button type="button" id="planFullBtn"
+                  class="py-1.5 px-3 rounded-full text-xs font-semibold transition-colors focus:outline-none">
+                  <span data-i18n="planFull">100% Full Payment</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Styled DuitNow QR & Account Card -->
+            <div class="p-4 rounded-2xl bg-card border border-border space-y-3">
+              <div class="flex items-center gap-3.5">
+                <!-- Stylized QR Placeholder Box (functional UI graphic) -->
+                <div class="w-20 h-20 rounded-xl bg-cream border border-border flex flex-col items-center justify-center p-1.5 shrink-0 text-center">
+                  <svg class="w-10 h-10 text-roast" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                    <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>
+                    <path d="M14 14h3v3h-3z"/><path d="M18 18h3v3h-3z"/><path d="M14 20h2"/><path d="M20 14v2"/>
+                  </svg>
+                  <span class="text-[9px] font-bold tracking-wider uppercase text-primary mt-0.5">DuitNow QR</span>
+                </div>
+
+                <div class="min-w-0 flex-1">
+                  <p class="text-xs text-muted" data-i18n="bankAccountLabel">Account Number</p>
+                  <div class="flex items-center gap-2 mt-0.5">
+                    <code id="bankAccountDisplay" class="text-sm font-bold text-roast tracking-wide">DEMO-0000-0000</code>
+                    <button type="button" id="copyBankBtn"
+                      class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full bg-tint hover:bg-border/70 text-roast transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                      <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                      </svg>
+                      <span data-i18n="copyBtn">Copy</span>
+                    </button>
+                  </div>
+                  <p class="text-xs text-muted mt-1">STAY CAFE (Demo)</p>
+                </div>
+              </div>
+
+              <p data-i18n="duitNowInstruction" class="text-xs text-roast bg-cream p-2.5 rounded-xl border border-border/70 leading-relaxed">
+                Pay using the QR or account number, then send your payment slip in the WhatsApp chat.
+              </p>
+            </div>
+          </div>
+
+          <!-- How It Works Note (no file upload) -->
+          <div class="p-3.5 rounded-2xl bg-lightSage/65 border border-sage/20 text-xs text-roast leading-relaxed">
+            <p data-i18n="howItWorksNote">
+              How it works: review your order, send it on WhatsApp, then send your payment slip. We confirm once payment is checked.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Drawer Sticky Footer (Totals + CTA) -->
+      <div id="bagFooterSection" class="hidden p-5 bg-card border-t border-border space-y-3.5">
+        <div class="space-y-1.5 text-sm">
+          <div class="flex justify-between text-muted">
+            <span data-i18n="subtotalLabel">Subtotal</span>
+            <span id="bagSubtotalText" class="font-semibold text-roast">RM 0.00</span>
+          </div>
+          <div class="flex justify-between text-roast font-bold text-base">
+            <span data-i18n="toPayNowLabel">To Pay Now</span>
+            <span id="bagToPayText" class="text-primary">RM 0.00</span>
+          </div>
+          <div class="flex justify-between text-xs text-muted">
+            <span data-i18n="balanceDueLabel">Balance Due at Pickup</span>
+            <span id="bagBalanceText" class="font-medium">RM 0.00</span>
+          </div>
+        </div>
+
+        <button type="button" id="reviewOrderBtn" disabled
+          class="w-full py-3.5 px-5 rounded-full bg-primary hover:bg-primaryHover disabled:bg-border disabled:text-muted disabled:cursor-not-allowed text-card font-semibold text-sm sm:text-base shadow-sm transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary">
+          <span data-i18n="reviewOrderBtn">Review Order Summary</span>
+        </button>
+
+        <div class="text-center">
+          <a id="drawerDirectWaLink" href="https://wa.me/60000000000" target="_blank" rel="noopener noreferrer"
+             data-i18n="contactUsWa"
+             class="text-xs font-semibold text-sage hover:underline">
+            Contact us on WhatsApp
+          </a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==================== ORDER SUMMARY MODAL ==================== -->
+  <div id="summaryModalOverlay" class="fixed inset-0 z-50 hidden items-center justify-center p-4" aria-hidden="true">
+    <div id="summaryBackdrop" class="fixed inset-0 bg-[#231811]/65 backdrop-blur-xs"></div>
+
+    <div role="dialog" aria-modal="true" aria-labelledby="summaryModalTitle"
+         class="relative z-10 w-full max-w-lg max-h-[90vh] overflow-y-auto bg-card border border-border rounded-3xl shadow-2xl p-6 sm:p-7 space-y-5">
+      <!-- Top Tag & Close -->
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span data-i18n="summaryStatusTag" class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-tint text-primary border border-border">
+            Order Summary · Payment Pending
+          </span>
+          <h3 id="summaryModalTitle" class="font-display text-2xl font-semibold text-roast mt-2">
+            STAY CAFE
+          </h3>
+        </div>
+        <button type="button" id="closeSummaryModalBtn" aria-label="Close Order Summary"
+                class="w-9 h-9 rounded-full bg-cream hover:bg-tint border border-border flex items-center justify-center text-roast focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Meta Details -->
+      <div class="p-4 rounded-2xl bg-cream border border-border text-xs sm:text-sm space-y-1.5">
+        <div class="flex justify-between gap-2">
+          <span class="text-muted" data-i18n="orderRefLabel">Order Ref</span>
+          <span id="summaryOrderRef" class="font-bold text-roast font-mono">STY-20261215-0000</span>
+        </div>
+        <div class="flex justify-between gap-2">
+          <span class="text-muted" data-i18n="timestampLabel">Created</span>
+          <span id="summaryTimestamp" class="text-roast font-medium"></span>
+        </div>
+        <div class="flex justify-between gap-2">
+          <span class="text-muted" data-i18n="customerLabel">Customer</span>
+          <span id="summaryCustomer" class="text-roast font-semibold text-right"></span>
+        </div>
+        <div class="flex justify-between gap-2">
+          <span class="text-muted" data-i18n="fulfillmentShortLabel">Fulfillment</span>
+          <span id="summaryFulfillment" class="text-roast font-medium text-right"></span>
+        </div>
+        <div class="flex justify-between gap-2">
+          <span class="text-muted" data-i18n="paymentShortLabel">Payment</span>
+          <span id="summaryPayment" class="text-roast font-medium text-right"></span>
+        </div>
+        <div id="summaryNotesRow" class="hidden pt-1.5 border-t border-border/70">
+          <span class="text-muted block" data-i18n="notesShortLabel">Notes:</span>
+          <span id="summaryNotesText" class="text-roast font-medium"></span>
+        </div>
+      </div>
+
+      <!-- Itemized Lines -->
+      <div>
+        <h4 class="text-xs font-bold uppercase tracking-wider text-muted mb-2.5" data-i18n="itemsHeading">Items Ordered</h4>
+        <div id="summaryItemsList" class="divide-y divide-border/80 border-y border-border/80 text-sm"></div>
+      </div>
+
+      <!-- Totals -->
+      <div class="space-y-1.5 text-sm">
+        <div class="flex justify-between text-muted">
+          <span data-i18n="subtotalLabel">Subtotal</span>
+          <span id="summarySubtotal" class="font-semibold text-roast">RM 0.00</span>
+        </div>
+        <div class="flex justify-between text-base font-bold text-roast">
+          <span data-i18n="toPayNowLabel">To Pay Now</span>
+          <span id="summaryToPay" class="text-primary">RM 0.00</span>
+        </div>
+        <div class="flex justify-between text-xs text-muted">
+          <span data-i18n="balanceDueLabel">Balance Due at Pickup</span>
+          <span id="summaryBalance" class="font-medium">RM 0.00</span>
+        </div>
+      </div>
+
+      <!-- DuitNow Slip Reminder (shown ONLY for DuitNow orders) -->
+      <div id="summarySlipReminder" class="hidden p-3.5 rounded-2xl bg-lightSage border border-sage/25 text-sm font-semibold text-roast">
+        <span data-i18n="slipReminderLine">📎 Send your payment slip in the chat</span>
+      </div>
+
+      <!-- Disclaimer -->
+      <p data-i18n="summaryDisclaimer" class="text-xs text-muted text-center">
+        Order is final once STAY CAFE confirms payment.
+      </p>
+
+      <!-- Action Buttons -->
+      <div class="space-y-2.5 pt-1">
+        <!-- Primary: Send Order to WhatsApp -->
+        <a id="sendOrderWaBtn" href="https://wa.me/60000000000" target="_blank" rel="noopener noreferrer"
+           class="w-full inline-flex items-center justify-center gap-2 bg-sage hover:bg-[#3C4D2D] text-card font-semibold text-sm sm:text-base py-3.5 px-5 rounded-full shadow-sm transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-sage">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+          </svg>
+          <span data-i18n="sendOrderWaBtn">Send Order to WhatsApp</span>
+        </a>
+
+        <!-- Secondary Row: Save Summary (PNG) + Share Summary -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" id="savePngBtn"
+            class="inline-flex items-center justify-center gap-2 bg-cream hover:bg-tint text-roast border border-border font-semibold text-xs sm:text-sm py-3 px-4 rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>
+            </svg>
+            <span data-i18n="saveSummaryBtn">Save Summary</span>
+          </button>
+
+          <button type="button" id="shareSummaryBtn"
+            class="inline-flex items-center justify-center gap-2 bg-cream hover:bg-tint text-roast border border-border font-semibold text-xs sm:text-sm py-3 px-4 rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/>
+            </svg>
+            <span data-i18n="shareSummaryBtn">Share Summary</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== IN-PAGE TOAST NOTIFICATION ==================== -->
+  <div id="toastContainer" aria-live="polite" class="fixed top-20 right-4 left-4 sm:left-auto sm:w-80 z-[70] pointer-events-none flex flex-col gap-2"></div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    /**
+     * =========================================================================
+     * 1. CENTRAL CONFIGURATION BLOCK (Editable in one place)
+     * =========================================================================
+     */
+    const CONFIG = {
+      CAFE_NAME: "STAY CAFE",
+      WHATSAPP_NUMBER: "60000000000",
+      WHATSAPP_DISPLAY: "+60 00-000 0000",
+      WA_BASE: "https://wa.me/60000000000",
+      INSTAGRAM: "", // Empty for now: Instagram links stay hidden until populated
+      BANK_ACCOUNT: "DEMO-0000-0000", // Demo value — replace with confirmed café account
+      DELIVERY_ENABLED: false,        // Controls Rider Delivery availability
+      CAKE_MIN_DAYS: 2,               // Demo rule: Whole Cake pre-orders require >= 2 days notice
+      HOURS: {
+        // 0 = Sunday, 1 = Monday, ..., 6 = Saturday
+        sunWed: { days: [0, 1, 2, 3], open: "10:00", close: "18:00", labelEn: "10:00 AM – 6:00 PM" },
+        thuSat: { days: [4, 5, 6],    open: "10:00", close: "21:00", labelEn: "10:00 AM – 9:00 PM" }
+      },
+      // Verified Unsplash photography (no faces, no logos, warm food & café aesthetic).
+      // Owner can replace any URL with STAY CAFE's own photos here.
+      IMAGES: {
+        hero: "https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=1600&q=80",
+        reserve: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=800&q=80",
+        items: {
+          bigBreakfast: "https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?auto=format&fit=crop&w=800&q=80",
+          mushroomPasta: "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=800&q=80",
+          karaage: "https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=800&q=80",
+          truffleFries: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=800&q=80",
+          burntCheesecake: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=800&q=80",
+          signatureLatte: "https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=800&q=80",
+          looseLeafTea: "https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=800&q=80"
+        }
+      }
+    };
+
+    /**
+     * =========================================================================
+     * 2. MENU DATA (Exact 7 items; demo prices/options commented)
+     * =========================================================================
+     */
+    const MENU_ITEMS = [
+      {
+        id: "bigBreakfast",
+        category: "breakfast",
+        price: 32.00, // Demo price (RM32.00)
+        imageKey: "bigBreakfast",
+        titleEn: "Big Breakfast Platter",
+        titleZh: "招牌丰盛大早餐",
+        titleMs: "Pinggan Sarapan Besar",
+        descEn: "Fluffy scrambled eggs, toasted sourdough, grilled chicken sausage, sautéed mushrooms, hash brown and roasted cherry tomatoes.",
+        descZh: "嫩滑炒蛋、烤酸种面包、香煎鸡肉香肠、炒蘑菇、薯饼与烤樱桃番茄。",
+        descMs: "Telur hancur gebu, roti sourdough bakar, sosej ayam panggang, cendawan tumis, hash brown dan tomato ceri panggang.",
+        labelEn: "All-Day Favorite",
+        labelZh: "全天候人气",
+        labelMs: "Pilihan Sepanjang Hari"
+      },
+      {
+        id: "mushroomPasta",
+        category: "lunch",
+        price: 28.00, // Demo price (RM28.00)
+        imageKey: "mushroomPasta",
+        titleEn: "Creamy Chicken & Mushroom Pasta",
+        titleZh: "奶油鸡肉蘑菇意面",
+        titleMs: "Pasta Berkrim Ayam & Cendawan",
+        descEn: "Al dente spaghetti tossed in a velvety garlic-herb cream sauce with pan-seared chicken strips, button mushrooms and parmesan.",
+        descZh: "弹牙意面拌入蒜香香草奶油酱，搭配香煎鸡肉条、口蘑与帕玛森芝士。",
+        descMs: "Spageti al dente bersama sos krim bawang putih berherba, hirisan ayam panggang, cendawan butang dan keju parmesan.",
+        labelEn: "Comfort Plate",
+        labelZh: "暖心主食",
+        labelMs: "Hidangan Selesa"
+      },
+      {
+        id: "karaage",
+        category: "lunch",
+        price: 22.00, // Demo price (RM22.00)
+        imageKey: "karaage",
+        titleEn: "Crispy Karaage Small Plate",
+        titleZh: "香脆日式炸鸡块",
+        titleMs: "Ayam Goreng Karaage Rangup",
+        descEn: "Bite-sized ginger-soy marinated boneless chicken fried golden and crisp, served with lemon wedge and house mayo dip.",
+        descZh: "姜汁酱油腌制无骨鸡腿肉炸至金黄酥脆，配新鲜柠檬角与特调蛋黄酱。",
+        descMs: "Ketulan ayam tanpa tulang diperap halia dan kicap digoreng rangup keemasan, dihidang bersama hirisan lemon dan sos mayo.",
+        labelEn: "Great to Share",
+        labelZh: "分享小食",
+        labelMs: "Sesuai Dikongsi"
+      },
+      {
+        id: "truffleFries",
+        category: "lunch",
+        price: 20.00, // Demo price (RM20.00)
+        imageKey: "truffleFries",
+        titleEn: "Truffle Fries & Quick Bites",
+        titleZh: "黑松露薯条小食拼",
+        titleMs: "Kentang Goreng Truffle",
+        descEn: "Crisp skin-on shoestring fries drizzled with aromatic truffle oil, grated parmesan and chopped parsley.",
+        descZh: "酥脆带皮细薯条淋上馥郁黑松露油，撒上现刨帕玛森芝士与欧芹碎。",
+        descMs: "Kentang goreng rangup disiram minyak truffle harum, keju parmesan parut dan daun pasli cincang.",
+        labelEn: "",
+        labelZh: "",
+        labelMs: ""
+      },
+      {
+        id: "burntCheesecake",
+        category: "cakes",
+        price: 18.00, // Demo price (slice RM18.00)
+        imageKey: "burntCheesecake",
+        titleEn: "Melt-in-Your-Mouth Burnt Cheesecake",
+        titleZh: "入口即化巴斯克焦香芝士蛋糕",
+        titleMs: "Kek Keju Hangus Cair di Mulut",
+        descEn: "Caramelized top with a rich, custardy cream cheese center. Served by the slice; whole cakes available via pre-order.",
+        descZh: "焦糖微苦表层包裹绵密流心芝士内馅。单件切片供应，整模蛋糕欢迎提前预订。",
+        descMs: "Permukaan berkaramel dengan bahagian tengah berkrim lembut. Dihidang mengikut potongan; kek penuh boleh ditempah awal.",
+        labelEn: "House Signature",
+        labelZh: "招牌甜点",
+        labelMs: "Istimewa Kafe"
+      },
+      {
+        id: "signatureLatte",
+        category: "drinks",
+        price: 13.00, // Base Hot price RM13.00; Iced RM14.50 (demo value)
+        imageKey: "signatureLatte",
+        titleEn: "Signature Latte",
+        titleZh: "招牌拿铁",
+        titleMs: "Latte Istimewa",
+        descEn: "Smooth double-shot house espresso balanced with silky steamed milk or poured chilled over ice.",
+        descZh: "顺滑双份浓缩咖啡融合绵密热奶泡，或加冰调制清凉冰拿铁。",
+        descMs: "Espreso dwi-suntikan lembut bersama susu kukus halus atau dituang sejuk berais.",
+        labelEn: "Hot / Iced",
+        labelZh: "热饮 / 冰饮",
+        labelMs: "Panas / Ais",
+        optionType: "temp",
+        options: [
+          { id: "hot",  price: 13.00, labelEn: "Hot",  labelZh: "热 Hot",  labelMs: "Panas" }, // RM13.00
+          { id: "iced", price: 14.50, labelEn: "Iced", labelZh: "冰 Iced", labelMs: "Ais" }    // Demo RM14.50
+        ]
+      },
+      {
+        id: "looseLeafTea",
+        category: "drinks",
+        price: 16.00, // Demo price RM16.00
+        imageKey: "looseLeafTea",
+        titleEn: "Artisan Loose-Leaf Tea Pot",
+        titleZh: "手作原叶茶壶",
+        titleMs: "Teko Teh Daun Pilihan",
+        descEn: "Whole-leaf tea steeped to order in a warm glass teapot. Choose your preferred blend.",
+        descZh: "精选原叶现点现泡，透明玻璃茶壶盛装。请选择您喜欢的茶款。",
+        descMs: "Teh daun penuh dibancuh segar dalam teko kaca hangat. Pilih jenis teh kegemaran anda.",
+        labelEn: "Teapot",
+        labelZh: "整壶热茶",
+        labelMs: "Seteko",
+        optionType: "tea",
+        // Demo tea choices — confirm final tea list with café
+        options: [
+          { id: "earlGrey",  price: 16.00, labelEn: "Earl Grey", labelZh: "伯爵红茶 Earl Grey", labelMs: "Earl Grey" },
+          { id: "greenTea",  price: 16.00, labelEn: "Green Tea", labelZh: "清香绿茶 Green Tea", labelMs: "Teh Hijau" },
+          { id: "chamomile", price: 16.00, labelEn: "Chamomile", labelZh: "洋甘菊茶 Chamomile", labelMs: "Chamomile" }
+        ]
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * 3. TRILINGUAL TRANSLATIONS (EN / 中文 / BM — identical keys)
+     * =========================================================================
+     */
+    const I18N = {
+      en: {
+        navMenu: "Menu",
+        navReserve: "Reservations & Cakes",
+        navLocation: "Location",
+        orderBag: "Order Bag",
+        heroBadge: "Family-friendly neighborhood café",
+        heroTitle: "Warm breakfasts, comfort plates & melt-in-your-mouth cakes.",
+        heroSubtitle: "Choose what you like, send your order on WhatsApp, and we will confirm it with you.",
+        heroCtaMenu: "Explore Menu",
+        heroCtaReserve: "Reserve a Table",
+        todayHoursLabel: "Today's Hours",
+        statusOpen: "Open Now",
+        statusClosed: "Closed Now",
+        heroAddressTitle: "Lido Plaza, Penampang",
+        whatsappLabel: "WhatsApp Orders & Enquiries",
+        highlights: [
+          "Free Wi-Fi",
+          "Easy plaza parking",
+          "Family-friendly seating",
+          "Counter-service & takeout"
+        ],
+        menuEyebrow: "All-Day Kitchen & Counter",
+        menuTitle: "Our Café Menu",
+        menuSubtitle: "Choose an option, add it to your Order Bag, and send your order to us on WhatsApp.",
+        demoPricesNote: "Sample prices for demo only.",
+        catAll: "All",
+        catBreakfast: "Breakfast & Brunch",
+        catLunch: "Lunch & Small Plates",
+        catCakes: "Melt-in-Your-Mouth Cakes",
+        catDrinks: "Coffee & Tea Selection",
+        addToBag: "Add to Bag",
+        toastAdded: "Added to your Order Bag",
+        reserveEyebrow: "Plan Ahead",
+        reserveTitle: "Table Reservation & Whole Cake Enquiry",
+        reserveSubtitle: "Let us know your preferred date and time, and send your request directly to our team on WhatsApp.",
+        reservePhotoCaption: "Gather around the table or pre-order a whole cake.",
+        reservePhotoSub: "Sun–Wed 10:00 AM – 6:00 PM · Thu–Sat 10:00 AM – 9:00 PM",
+        fieldName: "Your Name",
+        fieldPhone: "WhatsApp / Phone Number",
+        fieldWhatsApp: "WhatsApp Number",
+        fieldRequestType: "Request Type",
+        reqTypeTable: "Family Table Reservation",
+        reqTypeCake: "Whole Cake Pre-Order",
+        reqTypeGathering: "Small Gathering",
+        fieldDate: "Preferred Date",
+        fieldTime: "Preferred Time",
+        fieldGuests: "Number of Guests",
+        fieldCakeSize: "Cake size / quantity",
+        fieldNotes: "Notes (optional)",
+        placeholderName: "e.g. Mei Ling",
+        placeholderPhone: "e.g. 012-345 6789",
+        placeholderGuests: "e.g. 4 adults, 1 baby chair",
+        placeholderCakeSize: "e.g. 1x 7-inch Burnt Cheesecake",
+        placeholderResNotes: "Any special requests, high chair, or cake message...",
+        dateHintNormal: "Select today or an upcoming date.",
+        dateHintCake: "Whole cake pre-orders require at least 2 days' notice.",
+        timeHintSunWed: "Sun–Wed hours: 10:00 AM – 6:00 PM",
+        timeHintThuSat: "Thu–Sat hours: 10:00 AM – 9:00 PM",
+        errRequiredFields: "Please fill in your name, phone number, date, and time.",
+        errCakeMinDate: "Whole cake pre-orders need at least 2 days ahead. Please choose a later date.",
+        errPastDate: "Please select today or a future date.",
+        errOutsideHoursSunWed: "Selected time is outside Sunday–Wednesday hours (10:00 AM – 6:00 PM).",
+        errOutsideHoursThuSat: "Selected time is outside Thursday–Saturday hours (10:00 AM – 9:00 PM).",
+        sendViaWhatsApp: "Send via WhatsApp",
+        locationEyebrow: "Visit Us in Penampang",
+        locationTitle: "Find STAY CAFE",
+        pickupNote: "Takeout / self-pickup: collect at the counter, Lido Plaza, Ground Floor, Lot 11-0.",
+        googleMapsBtn: "Open in Google Maps",
+        hoursTitle: "Opening Hours",
+        openTodayBadge: "Open Today",
+        daysSunWed: "Sunday – Wednesday",
+        daysThuSat: "Thursday – Saturday",
+        daysSunWedShort: "Sun–Wed",
+        daysThuSatShort: "Thu–Sat",
+        hoursFooterNote: "Counter-service & takeout available throughout opening hours. Whole cake pre-orders require at least 2 days' notice.",
+        footerTagline: "Order easily on WhatsApp.",
+        footerVisitTitle: "Address & Directions",
+        allRightsReserved: "All rights reserved.",
+        mobileMenu: "Menu",
+        mobileReserve: "Reserve",
+        mobileBag: "Bag",
+        mobileLocation: "Location",
+        bagEmptyTitle: "Your Order Bag is empty",
+        bagEmptySub: "Pick your favorites from the menu and add them here to prepare your WhatsApp order.",
+        bagBrowseBtn: "Browse Menu",
+        removeItem: "Remove",
+        orderNotesLabel: "Order Notes (optional)",
+        orderNotesPlaceholder: "Less ice, extra cutlery, or pickup time...",
+        fulfillmentLabel: "Fulfillment Method",
+        pickupOptionTitle: "Takeout / Self-Pickup at Lido Plaza",
+        pickupOptionSub: "Collect at Ground Floor, Lot 11-0",
+        deliveryOptionTitle: "Rider Delivery",
+        deliveryOptionSub: "Penampang & nearby areas",
+        comingSoon: "Coming Soon",
+        paymentMethodLabel: "Payment Method",
+        payDuitNowTitle: "DuitNow / Bank Transfer",
+        payDuitNowSub: "Send slip on WhatsApp",
+        payCounterTitle: "Pay at Counter",
+        payCounterSub: "Pickup only · pay on arrival",
+        paymentPlanLabel: "Payment Option",
+        planDeposit: "50% Deposit",
+        planFull: "100% Full Payment",
+        bankAccountLabel: "Account Number",
+        copyBtn: "Copy",
+        toastCopied: "Account number copied",
+        duitNowInstruction: "Pay using the QR or account number, then send your payment slip in the WhatsApp chat.",
+        howItWorksNote: "How it works: review your order, send it on WhatsApp, then send your payment slip. We confirm once payment is checked.",
+        subtotalLabel: "Subtotal",
+        toPayNowLabel: "To Pay Now",
+        balanceDueLabel: "Balance Due at Pickup",
+        reviewOrderBtn: "Review Order Summary",
+        contactUsWa: "Contact us on WhatsApp",
+        summaryStatusTag: "Order Summary · Payment Pending",
+        orderRefLabel: "Order Ref",
+        timestampLabel: "Created",
+        customerLabel: "Customer",
+        fulfillmentShortLabel: "Fulfillment",
+        paymentShortLabel: "Payment",
+        notesShortLabel: "Notes",
+        itemsHeading: "Items Ordered",
+        slipReminderLine: "📎 Send your payment slip in the chat",
+        summaryDisclaimer: "Order is final once STAY CAFE confirms payment.",
+        sendOrderWaBtn: "Send Order to WhatsApp",
+        saveSummaryBtn: "Save Summary",
+        shareSummaryBtn: "Share Summary",
+        toastPngSaved: "Order summary image saved.",
+        toastShared: "Summary ready to share.",
+        toastShareCopied: "Summary text copied so you can paste and share it.",
+        waStatusAwaiting: "Status: Awaiting confirmation from STAY CAFE",
+        waDuitNowLine: "Payment: DuitNow. I will send my payment slip in this chat.",
+        waCounterLine: "Payment: Pay at Counter upon pickup."
+      },
+
+      zh: {
+        navMenu: "餐单",
+        navReserve: "订位与整模蛋糕",
+        navLocation: "地点与时间",
+        orderBag: "购物袋",
+        heroBadge: "温馨亲子邻里咖啡馆",
+        heroTitle: "暖心全日早餐、家常主食与入口即化的手作蛋糕。",
+        heroSubtitle: "选好喜欢的餐点，通过 WhatsApp 发送订单，我们会尽快与您确认。",
+        heroCtaMenu: "浏览餐单",
+        heroCtaReserve: "预订座位",
+        todayHoursLabel: "今日营业时间",
+        statusOpen: "营业中",
+        statusClosed: "休息中",
+        heroAddressTitle: "Penampang Lido Plaza",
+        whatsappLabel: "WhatsApp 点餐与咨询",
+        highlights: [
+          "免费 Wi-Fi",
+          "商场停车方便",
+          "亲子友善座位",
+          "柜台点餐与自取"
+        ],
+        menuEyebrow: "全日厨房与咖啡吧",
+        menuTitle: "咖啡馆餐单",
+        menuSubtitle: "选择喜欢的口味或规格，加入购物袋，然后通过 WhatsApp 发送订单给我们。",
+        demoPricesNote: "示范价格仅供参考。",
+        catAll: "全部",
+        catBreakfast: "早餐与早午餐",
+        catLunch: "午餐与小食",
+        catCakes: "入口即化蛋糕",
+        catDrinks: "咖啡与原叶茶",
+        addToBag: "加入购物袋",
+        toastAdded: "已加入购物袋",
+        reserveEyebrow: "提前安排",
+        reserveTitle: "座位预订与整模蛋糕咨询",
+        reserveSubtitle: "告诉我们您的日期与时间，直接通过 WhatsApp 发送需求给我们的团队。",
+        reservePhotoCaption: "一家人围坐享用美食，或提前预订整模蛋糕。",
+        reservePhotoSub: "周日至周三 10:00 AM – 6:00 PM · 周四至周六 10:00 AM – 9:00 PM",
+        fieldName: "您的姓名",
+        fieldPhone: "WhatsApp / 联络电话",
+        fieldWhatsApp: "WhatsApp 号码",
+        fieldRequestType: "预约类型",
+        reqTypeTable: "家庭座位预订",
+        reqTypeCake: "整模蛋糕预订",
+        reqTypeGathering: "小型聚会",
+        fieldDate: "首选日期",
+        fieldTime: "首选时间",
+        fieldGuests: "用餐人数",
+        fieldCakeSize: "蛋糕尺寸 / 数量",
+        fieldNotes: "备注（选填）",
+        placeholderName: "例如：Mei Ling",
+        placeholderPhone: "例如：012-345 6789",
+        placeholderGuests: "例如：4位大人，需要1张婴儿椅",
+        placeholderCakeSize: "例如：1个7寸巴斯克焦香芝士蛋糕",
+        placeholderResNotes: "特殊需求、儿童座椅或蛋糕祝福语...",
+        dateHintNormal: "请选择今天或之后的日期。",
+        dateHintCake: "整模蛋糕需至少提前 2 天预订。",
+        timeHintSunWed: "周日至周三营业时间：10:00 AM – 6:00 PM",
+        timeHintThuSat: "周四至周六营业时间：10:00 AM – 9:00 PM",
+        errRequiredFields: "请填写您的姓名、电话、日期与时间。",
+        errCakeMinDate: "整模蛋糕需至少提前 2 天预订，请选择较后的日期。",
+        errPastDate: "请选择今天或未来的日期。",
+        errOutsideHoursSunWed: "所选时间不在周日至周三营业时间内（10:00 AM – 6:00 PM）。",
+        errOutsideHoursThuSat: "所选时间不在周四至周六营业时间内（10:00 AM – 9:00 PM）。",
+        sendViaWhatsApp: "通过 WhatsApp 发送",
+        locationEyebrow: "欢迎光临 Penampang",
+        locationTitle: "寻找 STAY CAFE",
+        pickupNote: "外带 / 到店自取：请前往 Lido Plaza 底楼 Lot 11-0 柜台领取。",
+        googleMapsBtn: "在 Google 地图中打开",
+        hoursTitle: "营业时间",
+        openTodayBadge: "今日营业",
+        daysSunWed: "周日 – 周三",
+        daysThuSat: "周四 – 周六",
+        daysSunWedShort: "周日至周三",
+        daysThuSatShort: "周四至周六",
+        hoursFooterNote: "营业时间内均提供柜台点餐与外带自取。整模蛋糕请至少提前 2 天预订。",
+        footerTagline: "通过 WhatsApp 轻松点餐。",
+        footerVisitTitle: "地址与导航",
+        allRightsReserved: "版权所有。",
+        mobileMenu: "餐单",
+        mobileReserve: "预订",
+        mobileBag: "购物袋",
+        mobileLocation: "地点",
+        bagEmptyTitle: "购物袋还是空的",
+        bagEmptySub: "从餐单挑选喜欢的食物与饮品加入这里，即可准备发送 WhatsApp 订单。",
+        bagBrowseBtn: "浏览餐单",
+        removeItem: "移除",
+        orderNotesLabel: "订单备注（选填）",
+        orderNotesPlaceholder: "少冰、需要餐具或预计取餐时间...",
+        fulfillmentLabel: "取餐方式",
+        pickupOptionTitle: "外带 / Lido Plaza 到店自取",
+        pickupOptionSub: "请于底楼 Lot 11-0 柜台领取",
+        deliveryOptionTitle: "骑手外送",
+        deliveryOptionSub: "Penampang 及周边地区",
+        comingSoon: "即将推出",
+        paymentMethodLabel: "付款方式",
+        payDuitNowTitle: "DuitNow / 银行转账",
+        payDuitNowSub: "在 WhatsApp 发送付款单据",
+        payCounterTitle: "柜台付款",
+        payCounterSub: "仅限自取 · 到店付款",
+        paymentPlanLabel: "付款比例",
+        planDeposit: "50% 订金",
+        planFull: "100% 全额付款",
+        bankAccountLabel: "银行账号",
+        copyBtn: "复制",
+        toastCopied: "已复制账号",
+        duitNowInstruction: "请使用二维码或账号付款，随后在 WhatsApp 对话中发送您的付款单据。",
+        howItWorksNote: "点餐流程：核对订单摘要，通过 WhatsApp 发送给我们，再附上付款单据。我们核实款项后即刻为您确认。",
+        subtotalLabel: "小计",
+        toPayNowLabel: "本次应付",
+        balanceDueLabel: "取餐时应付余额",
+        reviewOrderBtn: "查看订单摘要",
+        contactUsWa: "通过 WhatsApp 联系我们",
+        summaryStatusTag: "订单摘要 · 等待付款确认",
+        orderRefLabel: "订单编号",
+        timestampLabel: "建立时间",
+        customerLabel: "顾客资料",
+        fulfillmentShortLabel: "取餐方式",
+        paymentShortLabel: "付款方式",
+        notesShortLabel: "备注",
+        itemsHeading: "所选餐点",
+        slipReminderLine: "📎 请在对话中发送您的付款单据",
+        summaryDisclaimer: "STAY CAFE 确认收款后订单即正式生效。",
+        sendOrderWaBtn: "发送订单至 WhatsApp",
+        saveSummaryBtn: "保存摘要图片",
+        shareSummaryBtn: "分享摘要",
+        toastPngSaved: "订单摘要图片已保存。",
+        toastShared: "已准备分享摘要。",
+        toastShareCopied: "已复制摘要文字，可直接粘贴分享。",
+        waStatusAwaiting: "状态：等待 STAY CAFE 确认",
+        waDuitNowLine: "付款方式：DuitNow。我将在本对话中发送付款单据。",
+        waCounterLine: "付款方式：到店自取时柜台付款。"
+      },
+
+      ms: {
+        navMenu: "Menu",
+        navReserve: "Tempahan & Kek",
+        navLocation: "Lokasi",
+        orderBag: "Beg Pesanan",
+        heroBadge: "Kafe kejiranan mesra keluarga",
+        heroTitle: "Sarapan hangat, hidangan selesa & kek cair di mulut.",
+        heroSubtitle: "Pilih hidangan kegemaran anda, hantar pesanan di WhatsApp, dan kami akan sahkannya bersama anda.",
+        heroCtaMenu: "Lihat Menu",
+        heroCtaReserve: "Tempah Meja",
+        todayHoursLabel: "Waktu Operasi Hari Ini",
+        statusOpen: "Buka Sekarang",
+        statusClosed: "Tutup Sekarang",
+        heroAddressTitle: "Lido Plaza, Penampang",
+        whatsappLabel: "Pesanan & Pertanyaan WhatsApp",
+        highlights: [
+          "Wi-Fi Percuma",
+          "Parkir plaza mudah",
+          "Tempat duduk mesra keluarga",
+          "Servis kaunter & bawa pulang"
+        ],
+        menuEyebrow: "Dapur & Kaunter Sepanjang Hari",
+        menuTitle: "Menu Kafe Kami",
+        menuSubtitle: "Pilih pilihan anda, masukkan ke dalam Beg Pesanan, dan hantar pesanan kepada kami di WhatsApp.",
+        demoPricesNote: "Harga contoh untuk paparan demo sahaja.",
+        catAll: "Semua",
+        catBreakfast: "Sarapan & Brunch",
+        catLunch: "Makan Tengah Hari & Snek",
+        catCakes: "Kek Cair di Mulut",
+        catDrinks: "Pilihan Kopi & Teh",
+        addToBag: "Tambah ke Beg",
+        toastAdded: "Ditambah ke Beg Pesanan",
+        reserveEyebrow: "Rancang Awal",
+        reserveTitle: "Tempahan Meja & Pertanyaan Kek Penuh",
+        reserveSubtitle: "Beritahu tarikh dan masa pilihan anda, dan hantar terus kepada pasukan kami di WhatsApp.",
+        reservePhotoCaption: "Berkumpul bersama keluarga atau tempah awal sebiji kek penuh.",
+        reservePhotoSub: "Ahd–Rab 10:00 PG – 6:00 PTG · Kha–Sab 10:00 PG – 9:00 MLM",
+        fieldName: "Nama Anda",
+        fieldPhone: "Nombor WhatsApp / Telefon",
+        fieldWhatsApp: "Nombor WhatsApp",
+        fieldRequestType: "Jenis Permintaan",
+        reqTypeTable: "Tempahan Meja Keluarga",
+        reqTypeCake: "Tempahan Awal Kek Penuh",
+        reqTypeGathering: "Perjumpaan Kecil",
+        fieldDate: "Tarikh Pilihan",
+        fieldTime: "Masa Pilihan",
+        fieldGuests: "Bilangan Tetamu",
+        fieldCakeSize: "Saiz / kuantiti kek",
+        fieldNotes: "Nota (pilihan)",
+        placeholderName: "cth. Mei Ling",
+        placeholderPhone: "cth. 012-345 6789",
+        placeholderGuests: "cth. 4 dewasa, 1 kerusi bayi",
+        placeholderCakeSize: "cth. 1x Kek Keju Hangus 7-inci",
+        placeholderResNotes: "Permintaan khas, kerusi bayi, atau ucapan atas kek...",
+        dateHintNormal: "Pilih hari ini atau tarikh akan datang.",
+        dateHintCake: "Tempahan awal kek penuh memerlukan sekurang-kurangnya 2 hari awal.",
+        timeHintSunWed: "Waktu Ahd–Rab: 10:00 AM – 6:00 PM",
+        timeHintThuSat: "Waktu Kha–Sab: 10:00 AM – 9:00 PM",
+        errRequiredFields: "Sila isi nama, nombor telefon, tarikh dan masa anda.",
+        errCakeMinDate: "Tempahan awal kek penuh perlu sekurang-kurangnya 2 hari awal. Sila pilih tarikh lain.",
+        errPastDate: "Sila pilih hari ini atau tarikh akan datang.",
+        errOutsideHoursSunWed: "Masa dipilih di luar waktu operasi Ahad–Rabu (10:00 AM – 6:00 PM).",
+        errOutsideHoursThuSat: "Masa dipilih di luar waktu operasi Khamis–Sabtu (10:00 AM – 9:00 PM).",
+        sendViaWhatsApp: "Hantar melalui WhatsApp",
+        locationEyebrow: "Kunjungi Kami di Penampang",
+        locationTitle: "Lokasi STAY CAFE",
+        pickupNote: "Bawa pulang / ambil sendiri: ambil di kaunter, Lido Plaza, Tingkat Bawah, Lot 11-0.",
+        googleMapsBtn: "Buka di Google Maps",
+        hoursTitle: "Waktu Operasi",
+        openTodayBadge: "Buka Hari Ini",
+        daysSunWed: "Ahad – Rabu",
+        daysThuSat: "Khamis – Sabtu",
+        daysSunWedShort: "Ahd–Rab",
+        daysThuSatShort: "Kha–Sab",
+        hoursFooterNote: "Servis kaunter & bawa pulang tersedia sepanjang waktu operasi. Tempahan kek penuh memerlukan notis sekurang-kurangnya 2 hari.",
+        footerTagline: "Pesan dengan mudah di WhatsApp.",
+        footerVisitTitle: "Alamat & Arah",
+        allRightsReserved: "Hak cipta terpelihara.",
+        mobileMenu: "Menu",
+        mobileReserve: "Tempah",
+        mobileBag: "Beg",
+        mobileLocation: "Lokasi",
+        bagEmptyTitle: "Beg Pesanan anda kosong",
+        bagEmptySub: "Pilih hidangan kegemaran dari menu dan masukkan ke sini untuk menyediakan pesanan WhatsApp anda.",
+        bagBrowseBtn: "Lihat Menu",
+        removeItem: "Buang",
+        orderNotesLabel: "Nota Pesanan (pilihan)",
+        orderNotesPlaceholder: "Kurang ais, sudu garpu tambahan, atau masa ambil...",
+        fulfillmentLabel: "Cara Pengambilan",
+        pickupOptionTitle: "Bawa Pulang / Ambil Sendiri di Lido Plaza",
+        pickupOptionSub: "Ambil di Tingkat Bawah, Lot 11-0",
+        deliveryOptionTitle: "Penghantaran Rider",
+        deliveryOptionSub: "Penampang & kawasan berhampiran",
+        comingSoon: "Akan Datang",
+        paymentMethodLabel: "Kaedah Pembayaran",
+        payDuitNowTitle: "DuitNow / Pindahan Bank",
+        payDuitNowSub: "Hantar slip di WhatsApp",
+        payCounterTitle: "Bayar di Kaunter",
+        payCounterSub: "Ambil sendiri sahaja · bayar semasa tiba",
+        paymentPlanLabel: "Pilihan Bayaran",
+        planDeposit: "Deposit 50%",
+        planFull: "Bayaran Penuh 100%",
+        bankAccountLabel: "Nombor Akaun",
+        copyBtn: "Salin",
+        toastCopied: "Nombor akaun disalin",
+        duitNowInstruction: "Bayar menggunakan QR atau nombor akaun, kemudian hantar slip bayaran anda dalam sembang WhatsApp.",
+        howItWorksNote: "Cara ia berfungsi: semak ringkasan pesanan anda, hantar di WhatsApp, kemudian hantar slip bayaran anda. Kami sahkan sebaik bayaran disemak.",
+        subtotalLabel: "Jumlah Kecil",
+        toPayNowLabel: "Perlu Dibayar Sekarang",
+        balanceDueLabel: "Baki Semasa Ambil",
+        reviewOrderBtn: "Semak Ringkasan Pesanan",
+        contactUsWa: "Hubungi kami di WhatsApp",
+        summaryStatusTag: "Ringkasan Pesanan · Menunggu Bayaran",
+        orderRefLabel: "Rujukan Pesanan",
+        timestampLabel: "Dicipta",
+        customerLabel: "Pelanggan",
+        fulfillmentShortLabel: "Pengambilan",
+        paymentShortLabel: "Pembayaran",
+        notesShortLabel: "Nota",
+        itemsHeading: "Item Dipesan",
+        slipReminderLine: "📎 Hantar slip bayaran anda dalam sembang",
+        summaryDisclaimer: "Pesanan adalah muktamad setelah STAY CAFE mengesahkan bayaran.",
+        sendOrderWaBtn: "Hantar Pesanan ke WhatsApp",
+        saveSummaryBtn: "Simpan Ringkasan",
+        shareSummaryBtn: "Kongsi Ringkasan",
+        toastPngSaved: "Imej ringkasan pesanan disimpan.",
+        toastShared: "Ringkasan sedia untuk dikongsi.",
+        toastShareCopied: "Teks ringkasan disalin untuk dikongsi.",
+        waStatusAwaiting: "Status: Menunggu pengesahan daripada STAY CAFE",
+        waDuitNowLine: "Bayaran: DuitNow. Saya akan hantar slip bayaran dalam sembang ini.",
+        waCounterLine: "Bayaran: Bayar di Kaunter semasa ambil."
+      }
+    };
+
+    /**
+     * =========================================================================
+     * 4. APPLICATION STATE
+     * =========================================================================
+     */
+    const state = {
+      lang: "en",
+      activeCategory: "all",
+      selectedOptions: {
+        signatureLatte: "hot",
+        looseLeafTea: "earlGrey"
+      },
+      bag: [], // { key, itemId, optionId, qty }
+      paymentMethod: "duitnow", // "duitnow" | "counter"
+      paymentPlan: "deposit",   // "deposit" | "full"
+      currentSummary: null
+    };
+
+    /**
+     * =========================================================================
+     * 5. HELPER UTILITIES
+     * =========================================================================
+     */
+    function t(key) {
+      return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
+    }
+
+    function formatRM(amount) {
+      return `RM ${Number(amount).toFixed(2)}`;
+    }
+
+    function getItemTitle(item) {
+      if (state.lang === "zh") return item.titleZh;
+      if (state.lang === "ms") return item.titleMs;
+      return item.titleEn;
+    }
+
+    function getItemDesc(item) {
+      if (state.lang === "zh") return item.descZh;
+      if (state.lang === "ms") return item.descMs;
+      return item.descEn;
+    }
+
+    function getItemLabel(item) {
+      if (state.lang === "zh") return item.labelZh;
+      if (state.lang === "ms") return item.labelMs;
+      return item.labelEn;
+    }
+
+    function getOptionLabel(opt) {
+      if (!opt) return "";
+      if (state.lang === "zh") return opt.labelZh;
+      if (state.lang === "ms") return opt.labelMs;
+      return opt.labelEn;
+    }
+
+    function getTodayISO(offsetDays = 0) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const dd = String(d.getDate()).padStart(2, "0");
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    function isThuToSat(dateObj) {
+      const day = dateObj.getDay();
+      return CONFIG.HOURS.thuSat.days.includes(day);
+    }
+
+    function showToast(message) {
+      const container = document.getElementById("toastContainer");
+      if (!container) return;
+      const toast = document.createElement("div");
+      toast.className = "pointer-events-auto bg-roast text-card text-xs sm:text-sm font-medium px-4 py-3 rounded-2xl shadow-float border border-border/30 flex items-center gap-2.5 transition-all duration-300 opacity-0 translate-y-2";
+      toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-lightSage shrink-0"></span><span></span>`;
+      toast.querySelector("span:last-child").textContent = message;
+      container.appendChild(toast);
+      requestAnimationFrame(() => {
+        toast.classList.remove("opacity-0", "translate-y-2");
+      });
+      setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-2");
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    function copyTextToClipboard(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch (e) {
+        ok = false;
+      }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    /**
+     * =========================================================================
+     * 6. INITIALIZATION OF STATIC IMAGES, LINKS & OPENING HOURS
+     * =========================================================================
+     */
+    function initConfigBindings() {
+      document.getElementById("headerBrandName").textContent = CONFIG.CAFE_NAME;
+      document.getElementById("bankAccountDisplay").textContent = CONFIG.BANK_ACCOUNT;
+
+      // WhatsApp links
+      const waLinks = ["heroWaLink", "locationWaBtn", "footerWaLink", "drawerDirectWaLink"];
+      waLinks.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.href = CONFIG.WA_BASE;
+      });
+
+      // Instagram visibility rule: hide everywhere while empty
+      const igLink = document.getElementById("footerInstagramLink");
+      if (igLink) {
+        if (CONFIG.INSTAGRAM && CONFIG.INSTAGRAM.trim() !== "") {
+          igLink.href = CONFIG.INSTAGRAM.startsWith("http")
+            ? CONFIG.INSTAGRAM
+            : `https://instagram.com/${CONFIG.INSTAGRAM.replace(/^@/, "")}`;
+          igLink.classList.remove("hidden");
+        } else {
+          igLink.classList.add("hidden");
+        }
+      }
+
+      // Hero Image + Fallback
+      const heroImg = document.getElementById("heroImg");
+      const heroFallback = document.getElementById("heroImgFallback");
+      if (CONFIG.IMAGES.hero) {
+        heroImg.src = CONFIG.IMAGES.hero;
+        heroImg.onerror = () => {
+          heroImg.classList.add("hidden");
+          heroFallback.classList.remove("hidden");
+        };
+      } else {
+        heroImg.classList.add("hidden");
+        heroFallback.classList.remove("hidden");
+      }
+
+      // Reservation Supporting Image + Fallback
+      const resImg = document.getElementById("reserveImg");
+      const resFallback = document.getElementById("reserveImgFallback");
+      if (CONFIG.IMAGES.reserve) {
+        resImg.src = CONFIG.IMAGES.reserve;
+        resImg.onerror = () => {
+          resImg.classList.add("hidden");
+          resFallback.classList.remove("hidden");
+        };
+      } else {
+        resImg.classList.add("hidden");
+        resFallback.classList.remove("hidden");
+      }
+
+      // Delivery toggle based on CONFIG.DELIVERY_ENABLED
+      const deliveryCard = document.getElementById("deliveryOptionCard");
+      if (CONFIG.DELIVERY_ENABLED && deliveryCard) {
+        deliveryCard.classList.remove("opacity-75");
+      }
+    }
+
+    function updateHoursStatusUI() {
+      const now = new Date();
+      const thuSat = isThuToSat(now);
+      const schedule = thuSat ? CONFIG.HOURS.thuSat : CONFIG.HOURS.sunWed;
+
+      document.getElementById("todayHoursText").textContent = schedule.labelEn;
+
+      // Highlight active row in Location hours table
+      const rowSunWed = document.getElementById("rowSunWed");
+      const rowThuSat = document.getElementById("rowThuSat");
+      if (thuSat) {
+        rowThuSat.classList.add("bg-lightSage/65");
+        rowSunWed.classList.remove("bg-lightSage/65");
+      } else {
+        rowSunWed.classList.add("bg-lightSage/65");
+        rowThuSat.classList.remove("bg-lightSage/65");
+      }
+
+      // Check current local time vs open/close
+      const [openH, openM] = schedule.open.split(":").map(Number);
+      const [closeH, closeM] = schedule.close.split(":").map(Number);
+      const nowMinutes = now.getHours() * 60 + now.getMinutes();
+      const isOpen = nowMinutes >= (openH * 60 + openM) && nowMinutes < (closeH * 60 + closeM);
+
+      const pill = document.getElementById("openStatusPill");
+      const cardBadge = document.getElementById("hoursCardStatusBadge");
+      if (isOpen) {
+        pill.textContent = t("statusOpen");
+        pill.className = "text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-lightSage text-sage";
+        cardBadge.textContent = t("statusOpen");
+        cardBadge.className = "text-xs font-semibold px-3 py-1 rounded-full bg-lightSage text-sage";
+      } else {
+        pill.textContent = t("statusClosed");
+        pill.className = "text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-tint text-muted";
+        cardBadge.textContent = t("statusClosed");
+        cardBadge.className = "text-xs font-semibold px-3 py-1 rounded-full bg-tint text-muted";
+      }
+    }
+
+    function renderHighlightBadges() {
+      const items = t("highlights");
+      const containers = [
+        { id: "heroHighlights", cls: "text-xs font-medium px-3 py-1.5 rounded-full bg-cream border border-border text-roast" },
+        { id: "locationHighlights", cls: "text-xs font-medium px-3 py-1.5 rounded-full bg-cream border border-border text-roast" },
+        { id: "footerHighlights", cls: "text-[11px] font-medium px-2.5 py-1 rounded-full bg-card border border-border text-muted" }
+      ];
+      containers.forEach(({ id, cls }) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.innerHTML = items.map((label) => `<span class="${cls}">${label}</span>`).join("");
+      });
+    }
+
+    /**
+     * =========================================================================
+     * 7. MENU RENDERING & INTERACTIVE OPTIONS
+     * =========================================================================
+     */
+    function renderCategoryTabs() {
+      const categories = [
+        { id: "all", key: "catAll" },
+        { id: "breakfast", key: "catBreakfast" },
+        { id: "lunch", key: "catLunch" },
+        { id: "cakes", key: "catCakes" },
+        { id: "drinks", key: "catDrinks" }
+      ];
+      const container = document.getElementById("categoryTabs");
+      container.innerHTML = categories.map((cat) => {
+        const active = state.activeCategory === cat.id;
+        return `
+          <button type="button" role="tab" aria-selected="${active}" data-cat="${cat.id}"
+            class="cat-tab shrink-0 px-4 py-2 rounded-full text-sm font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+              active
+                ? "bg-primary text-card shadow-xs"
+                : "bg-card hover:bg-tint text-muted border border-border"
+            }">
+            ${t(cat.key)}
+          </button>
+        `;
+      }).join("");
+
+      container.querySelectorAll(".cat-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.activeCategory = btn.dataset.cat;
+          renderCategoryTabs();
+          renderMenuGrid();
+        });
+      });
+    }
+
+    function getActiveItemPrice(item) {
+      if (item.options && item.options.length > 0) {
+        const chosenId = state.selectedOptions[item.id] || item.options[0].id;
+        const found = item.options.find((o) => o.id === chosenId) || item.options[0];
+        return found.price;
+      }
+      return item.price;
+    }
+
+    function renderMenuGrid() {
+      const grid = document.getElementById("menuGrid");
+      const visibleItems = state.activeCategory === "all"
+        ? MENU_ITEMS
+        : MENU_ITEMS.filter((item) => item.category === state.activeCategory);
+
+      grid.innerHTML = visibleItems.map((item) => {
+        const title = getItemTitle(item);
+        const desc = getItemDesc(item);
+        const badgeLabel = getItemLabel(item);
+        const price = getActiveItemPrice(item);
+        const imgSrc = CONFIG.IMAGES.items[item.imageKey] || "";
+
+        let optionsHtml = "";
+        if (item.options && item.options.length > 0) {
+          optionsHtml = `<p class="mt-3 text-xs font-semibold text-muted truncate">${item.options.map((o) => getOptionLabel(o)).join(" \u00b7 ")}</p>`;
+        }
+
+        return `
+          <article class="bg-card border border-border rounded-3xl overflow-hidden shadow-card flex flex-col justify-between transition-transform duration-300 hover:-translate-y-0.5">
+            <div>
+              <!-- Consistent 4:3 Photo Container -->
+              <div class="aspect-[4/3] w-full photo-warm-wrap relative">
+                ${imgSrc ? `
+                  <img
+                    src="${imgSrc}"
+                    alt="${title}"
+                    width="800"
+                    height="600"
+                    loading="lazy"
+                    onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                    class="w-full h-full object-cover object-center"
+                  />
+                  <div class="hidden w-full h-full bg-tint flex items-center justify-center p-5 text-center">
+                    <span class="font-display text-lg text-roast/75">${title}</span>
+                  </div>
+                ` : `
+                  <div class="w-full h-full bg-tint flex items-center justify-center p-5 text-center">
+                    <span class="font-display text-lg text-roast/75">${title}</span>
+                  </div>
+                `}
+
+                ${badgeLabel ? `
+                  <span class="absolute top-3 left-3 z-10 text-[11px] font-bold px-3 py-1 rounded-full bg-card/95 text-roast border border-border/80 shadow-xs">
+                    ${badgeLabel}
+                  </span>
+                ` : ""}
+              </div>
+
+              <!-- Card Text -->
+              <div class="p-5 pb-3">
+                <div class="flex items-start justify-between gap-3">
+                  <h3 class="font-display text-lg sm:text-xl font-semibold text-roast leading-snug">
+                    ${title}
+                  </h3>
+                  <span class="font-bold text-primary text-base shrink-0" data-price-for="${item.id}">
+                    ${formatRM(price)}
+                  </span>
+                </div>
+                <p class="text-sm text-muted mt-2 leading-relaxed">
+                  ${desc}
+                </p>
+                ${optionsHtml}
+              </div>
+            </div>
+
+            <!-- Add to Bag CTA -->
+            <div class="p-5 pt-3">
+              <button type="button" data-add-item="${item.id}"
+                class="add-bag-btn w-full py-2.5 px-4 rounded-full bg-cream hover:bg-primary text-roast hover:text-card border border-border hover:border-primary font-semibold text-sm transition-all active:scale-[0.98] flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+                <span>${t("addToBag")}</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      // Bind Option Selectors
+      grid.querySelectorAll(".opt-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const itemId = btn.dataset.itemOpt;
+          const optId = btn.dataset.optId;
+          state.selectedOptions[itemId] = optId;
+          renderMenuGrid();
+        });
+      });
+
+      // Bind Add to Bag Buttons
+      grid.querySelectorAll(".add-bag-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          addToBag(btn.dataset.addItem);
+        });
+      });
+    }
+
+    /**
+     * =========================================================================
+     * 8. RESERVATIONS & WHOLE CAKE FORM LOGIC
+     * =========================================================================
+     */
+    function updateReservationConstraints() {
+      const reqType = document.getElementById("resType").value;
+      const dateInput = document.getElementById("resDate");
+      const dateHint = document.getElementById("resDateHint");
+      const timeHint = document.getElementById("resTimeHint");
+      const detailLabel = document.getElementById("resDetailLabel");
+      const detailInput = document.getElementById("resDetail");
+
+      // Switch Guests vs Cake Size label & placeholder
+      if (reqType === "cake") {
+        detailLabel.textContent = t("fieldCakeSize");
+        detailInput.placeholder = t("placeholderCakeSize");
+        const minDate = getTodayISO(CONFIG.CAKE_MIN_DAYS);
+        dateInput.min = minDate;
+        if (!dateInput.value || dateInput.value < minDate) {
+          dateInput.value = minDate;
+        }
+        dateHint.textContent = t("dateHintCake");
+      } else {
+        detailLabel.textContent = t("fieldGuests");
+        detailInput.placeholder = t("placeholderGuests");
+        const today = getTodayISO(0);
+        dateInput.min = today;
+        if (!dateInput.value || dateInput.value < today) {
+          dateInput.value = today;
+        }
+        dateHint.textContent = t("dateHintNormal");
+      }
+
+      // Show selected date's opening hours
+      if (dateInput.value) {
+        const [y, m, d] = dateInput.value.split("-").map(Number);
+        const chosenDate = new Date(y, m - 1, d);
+        timeHint.textContent = isThuToSat(chosenDate) ? t("timeHintThuSat") : t("timeHintSunWed");
+      }
+    }
+
+    function initReservationForm() {
+      const form = document.getElementById("reserveForm");
+      const reqType = document.getElementById("resType");
+      const dateInput = document.getElementById("resDate");
+      const errorBox = document.getElementById("resError");
+
+      dateInput.value = getTodayISO(0);
+      updateReservationConstraints();
+
+      reqType.addEventListener("change", () => {
+        errorBox.classList.add("hidden");
+        updateReservationConstraints();
+      });
+
+      dateInput.addEventListener("change", () => {
+        errorBox.classList.add("hidden");
+        updateReservationConstraints();
+      });
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        errorBox.classList.add("hidden");
+
+        const name = document.getElementById("resName").value.trim();
+        const phone = document.getElementById("resPhone").value.trim();
+        const type = reqType.value;
+        const dateVal = dateInput.value;
+        const timeVal = document.getElementById("resTime").value;
+        const detail = document.getElementById("resDetail").value.trim();
+        const notes = document.getElementById("resNotes").value.trim();
+
+        if (!name || !phone || !dateVal || !timeVal) {
+          errorBox.textContent = t("errRequiredFields");
+          errorBox.classList.remove("hidden");
+          return;
+        }
+
+        // Date validation
+        const minAllowedDate = type === "cake" ? getTodayISO(CONFIG.CAKE_MIN_DAYS) : getTodayISO(0);
+        if (dateVal < minAllowedDate) {
+          errorBox.textContent = type === "cake" ? t("errCakeMinDate") : t("errPastDate");
+          errorBox.classList.remove("hidden");
+          return;
+        }
+
+        // Opening hours time validation
+        const [y, m, d] = dateVal.split("-").map(Number);
+        const chosenDate = new Date(y, m - 1, d);
+        const thuSat = isThuToSat(chosenDate);
+        const sched = thuSat ? CONFIG.HOURS.thuSat : CONFIG.HOURS.sunWed;
+
+        if (timeVal < sched.open || timeVal > sched.close) {
+          errorBox.textContent = thuSat ? t("errOutsideHoursThuSat") : t("errOutsideHoursSunWed");
+          errorBox.classList.remove("hidden");
+          return;
+        }
+
+        // Format WhatsApp message
+        const typeLabel = type === "cake"
+          ? t("reqTypeCake")
+          : type === "gathering"
+            ? t("reqTypeGathering")
+            : t("reqTypeTable");
+        const detailHeading = type === "cake" ? t("fieldCakeSize") : t("fieldGuests");
+
+        const lines = [
+          `Hello ${CONFIG.CAFE_NAME}!`,
+          `*${typeLabel}*`,
+          `• ${t("fieldName")}: ${name}`,
+          `• ${t("fieldPhone")}: ${phone}`,
+          `• ${t("fieldDate")}: ${dateVal}`,
+          `• ${t("fieldTime")}: ${timeVal}`,
+          detail ? `• ${detailHeading}: ${detail}` : null,
+          notes ? `• ${t("notesShortLabel")}: ${notes}` : null
+        ].filter(Boolean);
+
+        const waUrl = `${CONFIG.WA_BASE}?text=${encodeURIComponent(lines.join("\n"))}`;
+        window.open(waUrl, "_blank", "noopener,noreferrer");
+      });
+    }
+
+    /**
+     * =========================================================================
+     * 9. ORDER BAG & CHECKOUT DRAWER
+     * =========================================================================
+     */
+    function addToBag(itemId) {
+      const item = MENU_ITEMS.find((m) => m.id === itemId);
+      if (!item) return;
+
+      const optionId = item.options ? (state.selectedOptions[item.id] || item.options[0].id) : "default";
+      const key = `${item.id}__${optionId}`;
+
+      const existing = state.bag.find((entry) => entry.key === key);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.bag.push({ key, itemId: item.id, optionId, qty: 1 });
+      }
+
+      updateBagUI();
+      showToast(`${getItemTitle(item)} — ${t("toastAdded")}`);
+    }
+
+    function updateBagQty(key, delta) {
+      const idx = state.bag.findIndex((entry) => entry.key === key);
+      if (idx === -1) return;
+      state.bag[idx].qty += delta;
+      if (state.bag[idx].qty <= 0) {
+        state.bag.splice(idx, 1);
+      }
+      updateBagUI();
+    }
+
+    function removeBagItem(key) {
+      state.bag = state.bag.filter((entry) => entry.key !== key);
+      updateBagUI();
+    }
+
+    function getBagCalculations() {
+      let totalCount = 0;
+      let subtotal = 0;
+      const resolvedLines = state.bag.map((entry) => {
+        const item = MENU_ITEMS.find((m) => m.id === entry.itemId);
+        const opt = item.options ? item.options.find((o) => o.id === entry.optionId) : null;
+        const unitPrice = opt ? opt.price : item.price;
+        const lineTotal = unitPrice * entry.qty;
+        totalCount += entry.qty;
+        subtotal += lineTotal;
+        return {
+          key: entry.key,
+          item,
+          opt,
+          qty: entry.qty,
+          unitPrice,
+          lineTotal
+        };
+      });
+
+      let toPayNow = 0;
+      let balanceDue = 0;
+      if (state.paymentMethod === "duitnow") {
+        if (state.paymentPlan === "deposit") {
+          toPayNow = subtotal * 0.5;
+          balanceDue = subtotal - toPayNow;
+        } else {
+          toPayNow = subtotal;
+          balanceDue = 0;
+        }
+      } else {
+        // Pay at Counter (pickup only)
+        toPayNow = 0;
+        balanceDue = subtotal;
+      }
+
+      return { totalCount, subtotal, toPayNow, balanceDue, resolvedLines };
+    }
+
+    function updateReviewButtonState() {
+      const btn = document.getElementById("reviewOrderBtn");
+      const nameVal = document.getElementById("custName").value.trim();
+      const phoneVal = document.getElementById("custPhone").value.trim();
+      const valid = state.bag.length > 0 && nameVal.length > 0 && phoneVal.length > 0;
+      btn.disabled = !valid;
+    }
+
+    function updatePaymentControlsUI() {
+      const duitBtn = document.getElementById("payDuitNowBtn");
+      const counterBtn = document.getElementById("payCounterBtn");
+      const duitSection = document.getElementById("duitNowSection");
+
+      if (state.paymentMethod === "duitnow") {
+        duitBtn.className = "p-3 rounded-2xl text-left border-2 border-primary bg-card shadow-xs transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-primary";
+        counterBtn.className = "p-3 rounded-2xl text-left border-2 border-border bg-cream/70 hover:bg-card transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-primary";
+        duitSection.classList.remove("hidden");
+      } else {
+        counterBtn.className = "p-3 rounded-2xl text-left border-2 border-primary bg-card shadow-xs transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-primary";
+        duitBtn.className = "p-3 rounded-2xl text-left border-2 border-border bg-cream/70 hover:bg-card transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-primary";
+        duitSection.classList.add("hidden");
+      }
+
+      const depBtn = document.getElementById("planDepositBtn");
+      const fullBtn = document.getElementById("planFullBtn");
+      if (state.paymentPlan === "deposit") {
+        depBtn.className = "py-1.5 px-3 rounded-full text-xs font-semibold bg-primary text-card shadow-xs transition-colors focus:outline-none";
+        fullBtn.className = "py-1.5 px-3 rounded-full text-xs font-semibold text-muted hover:text-roast transition-colors focus:outline-none";
+      } else {
+        fullBtn.className = "py-1.5 px-3 rounded-full text-xs font-semibold bg-primary text-card shadow-xs transition-colors focus:outline-none";
+        depBtn.className = "py-1.5 px-3 rounded-full text-xs font-semibold text-muted hover:text-roast transition-colors focus:outline-none";
+      }
+    }
+
+    function updateBagUI() {
+      const { totalCount, subtotal, toPayNow, balanceDue, resolvedLines } = getBagCalculations();
+
+      // Update badges
+      document.getElementById("headerBagBadge").textContent = totalCount;
+      document.getElementById("drawerCountPill").textContent = totalCount;
+      const mobBadge = document.getElementById("mobileBagBadge");
+      mobBadge.textContent = totalCount;
+      if (totalCount > 0) {
+        mobBadge.classList.remove("hidden");
+      } else {
+        mobBadge.classList.add("hidden");
+      }
+
+      const itemsList = document.getElementById("bagItemsList");
+      const checkoutSection = document.getElementById("bagCheckoutSection");
+      const footerSection = document.getElementById("bagFooterSection");
+
+      if (resolvedLines.length === 0) {
+        checkoutSection.classList.add("hidden");
+        footerSection.classList.add("hidden");
+        itemsList.innerHTML = `
+          <div class="text-center py-12 px-4 bg-card border border-border rounded-3xl">
+            <div class="w-12 h-12 rounded-full bg-tint text-primary mx-auto flex items-center justify-center mb-3">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
+              </svg>
+            </div>
+            <h3 class="font-display text-lg font-semibold text-roast">${t("bagEmptyTitle")}</h3>
+            <p class="text-xs sm:text-sm text-muted mt-1.5 max-w-xs mx-auto leading-relaxed">${t("bagEmptySub")}</p>
+            <button type="button" id="emptyBrowseBtn"
+              class="mt-5 inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-primary hover:bg-primaryHover text-card text-xs sm:text-sm font-semibold transition-colors">
+              ${t("bagBrowseBtn")}
+            </button>
+          </div>
+        `;
+        document.getElementById("emptyBrowseBtn").addEventListener("click", () => {
+          closeBagDrawer();
+          document.getElementById("menu").scrollIntoView({ behavior: "smooth" });
+        });
+        return;
+      }
+
+      checkoutSection.classList.remove("hidden");
+      footerSection.classList.remove("hidden");
+
+      itemsList.innerHTML = resolvedLines.map((line) => {
+        const title = getItemTitle(line.item);
+        const optText = line.opt ? getOptionLabel(line.opt) : "";
+        const imgSrc = CONFIG.IMAGES.items[line.item.imageKey] || "";
+
+        return `
+          <div class="p-3.5 rounded-2xl bg-card border border-border flex items-center gap-3">
+            <!-- Thumbnail -->
+            <div class="w-16 h-16 rounded-xl bg-tint overflow-hidden shrink-0">
+              ${imgSrc ? `
+                <img src="${imgSrc}" alt="${title}" width="64" height="64"
+                  onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                  class="w-full h-full object-cover" />
+                <div class="hidden w-full h-full bg-tint flex items-center justify-center p-1 text-[10px] text-center text-roast/70 font-medium">${title}</div>
+              ` : `
+                <div class="w-full h-full bg-tint flex items-center justify-center p-1 text-[10px] text-center text-roast/70 font-medium">${title}</div>
+              `}
+            </div>
+
+            <!-- Info -->
+            <div class="min-w-0 flex-1">
+              <div class="flex items-start justify-between gap-2">
+                <h4 class="text-sm font-semibold text-roast leading-snug truncate">${title}</h4>
+                <button type="button" data-remove-key="${line.key}" aria-label="${t("removeItem")}"
+                  class="text-xs text-muted hover:text-[#8F2D22] shrink-0">
+                  ${t("removeItem")}
+                </button>
+              </div>
+              ${optText ? `<span class="inline-block text-[11px] font-medium px-2 py-0.5 rounded-full bg-lightSage text-sage mt-0.5">${optText}</span>` : ""}
+
+              <div class="flex items-center justify-between mt-2">
+                <span class="text-xs sm:text-sm font-bold text-primary">${formatRM(line.lineTotal)}</span>
+                <div class="inline-flex items-center gap-1.5 bg-cream border border-border rounded-full p-0.5">
+                  <button type="button" data-qty-minus="${line.key}" aria-label="Decrease quantity"
+                    class="w-6 h-6 rounded-full hover:bg-tint flex items-center justify-center text-roast font-bold text-sm">−</button>
+                  <span class="min-w-[1.25rem] text-center text-xs font-bold text-roast">${line.qty}</span>
+                  <button type="button" data-qty-plus="${line.key}" aria-label="Increase quantity"
+                    class="w-6 h-6 rounded-full hover:bg-tint flex items-center justify-center text-roast font-bold text-sm">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      itemsList.querySelectorAll("[data-qty-minus]").forEach((b) => {
+        b.addEventListener("click", () => updateBagQty(b.dataset.qtyMinus, -1));
+      });
+      itemsList.querySelectorAll("[data-qty-plus]").forEach((b) => {
+        b.addEventListener("click", () => updateBagQty(b.dataset.qtyPlus, 1));
+      });
+      itemsList.querySelectorAll("[data-remove-key]").forEach((b) => {
+        b.addEventListener("click", () => removeBagItem(b.dataset.removeKey));
+      });
+
+      document.getElementById("bagSubtotalText").textContent = formatRM(subtotal);
+      document.getElementById("bagToPayText").textContent = formatRM(toPayNow);
+      document.getElementById("bagBalanceText").textContent = formatRM(balanceDue);
+
+      updatePaymentControlsUI();
+      updateReviewButtonState();
+    }
+
+    let bagCloseTimer = null;
+    function openBagDrawer() {
+      clearTimeout(bagCloseTimer);
+      const overlay = document.getElementById("bagDrawerOverlay");
+      const backdrop = document.getElementById("bagBackdrop");
+      const panel = document.getElementById("bagDrawerPanel");
+      overlay.classList.remove("hidden");
+      overlay.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      requestAnimationFrame(() => {
+        backdrop.classList.remove("opacity-0");
+        panel.classList.remove("translate-x-full");
+      });
+    }
+
+    function closeBagDrawer() {
+      const overlay = document.getElementById("bagDrawerOverlay");
+      const backdrop = document.getElementById("bagBackdrop");
+      const panel = document.getElementById("bagDrawerPanel");
+      backdrop.classList.add("opacity-0");
+      panel.classList.add("translate-x-full");
+      clearTimeout(bagCloseTimer);
+      bagCloseTimer = setTimeout(() => {
+        overlay.classList.add("hidden");
+        overlay.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+      }, 300);
+    }
+
+    /**
+     * =========================================================================
+     * 10. ORDER SUMMARY MODAL, PNG GENERATOR & WHATSAPP EXPORT
+     * =========================================================================
+     */
+    function generateOrderRef() {
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, "0");
+      const dd = String(now.getDate()).padStart(2, "0");
+      const rand = String(Math.floor(1000 + Math.random() * 9000));
+      return `STY-${yyyy}${mm}${dd}-${rand}`;
+    }
+
+    function formatTimestamp() {
+      const now = new Date();
+      return now.toLocaleString(state.lang === "zh" ? "zh-CN" : state.lang === "ms" ? "ms-MY" : "en-MY", {
+        year: "numeric",
+        month: "short",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    function buildSummarySnapshot() {
+      const { subtotal, toPayNow, balanceDue, resolvedLines } = getBagCalculations();
+      const custName = document.getElementById("custName").value.trim();
+      const custPhone = document.getElementById("custPhone").value.trim();
+      const notes = document.getElementById("orderNotes").value.trim();
+
+      const paymentLabel = state.paymentMethod === "duitnow"
+        ? `${t("payDuitNowTitle")} (${state.paymentPlan === "deposit" ? t("planDeposit") : t("planFull")})`
+        : t("payCounterTitle");
+
+      return {
+        orderRef: generateOrderRef(),
+        timestamp: formatTimestamp(),
+        custName,
+        custPhone,
+        notes,
+        fulfillment: t("pickupOptionTitle"),
+        paymentMethod: state.paymentMethod,
+        paymentPlan: state.paymentPlan,
+        paymentLabel,
+        lines: resolvedLines.map((l) => ({
+          title: getItemTitle(l.item),
+          option: l.opt ? getOptionLabel(l.opt) : "",
+          qty: l.qty,
+          lineTotal: l.lineTotal
+        })),
+        subtotal,
+        toPayNow,
+        balanceDue
+      };
+    }
+
+    function buildWhatsAppOrderMessage(summary) {
+      const itemsText = summary.lines
+        .map((l) => `- ${l.qty}x ${l.title}${l.option ? ` (${l.option})` : ""} — ${formatRM(l.lineTotal)}`)
+        .join("\n");
+
+      const msgLines = [
+        `*${CONFIG.CAFE_NAME} — ${t("summaryStatusTag")}*`,
+        `${t("orderRefLabel")}: ${summary.orderRef}`,
+        `${t("timestampLabel")}: ${summary.timestamp}`,
+        "",
+        `*${t("customerLabel")}:* ${summary.custName} (${summary.custPhone})`,
+        `*${t("fulfillmentShortLabel")}:* ${summary.fulfillment}`,
+        `*${t("paymentShortLabel")}:* ${summary.paymentLabel}`,
+        summary.notes ? `*${t("notesShortLabel")}:* ${summary.notes}` : null,
+        "",
+        `*${t("itemsHeading")}:*`,
+        itemsText,
+        "",
+        `${t("subtotalLabel")}: ${formatRM(summary.subtotal)}`,
+        `*${t("toPayNowLabel")}: ${formatRM(summary.toPayNow)}*`,
+        `${t("balanceDueLabel")}: ${formatRM(summary.balanceDue)}`,
+        "",
+        summary.paymentMethod === "duitnow" ? t("waDuitNowLine") : t("waCounterLine"),
+        t("waStatusAwaiting")
+      ].filter((line) => line !== null);
+
+      return msgLines.join("\n");
+    }
+
+    function openOrderSummaryModal() {
+      const summary = buildSummarySnapshot();
+      state.currentSummary = summary;
+
+      document.getElementById("summaryOrderRef").textContent = summary.orderRef;
+      document.getElementById("summaryTimestamp").textContent = summary.timestamp;
+      document.getElementById("summaryCustomer").textContent = `${summary.custName} (${summary.custPhone})`;
+      document.getElementById("summaryFulfillment").textContent = summary.fulfillment;
+      document.getElementById("summaryPayment").textContent = summary.paymentLabel;
+
+      const notesRow = document.getElementById("summaryNotesRow");
+      if (summary.notes) {
+        document.getElementById("summaryNotesText").textContent = summary.notes;
+        notesRow.classList.remove("hidden");
+      } else {
+        notesRow.classList.add("hidden");
+      }
+
+      document.getElementById("summaryItemsList").innerHTML = summary.lines.map((l) => `
+        <div class="py-2.5 flex items-start justify-between gap-3">
+          <div>
+            <span class="font-semibold text-roast">${l.qty}× ${l.title}</span>
+            ${l.option ? `<span class="block text-xs text-muted">${l.option}</span>` : ""}
+          </div>
+          <span class="font-semibold text-roast shrink-0">${formatRM(l.lineTotal)}</span>
+        </div>
+      `).join("");
+
+      document.getElementById("summarySubtotal").textContent = formatRM(summary.subtotal);
+      document.getElementById("summaryToPay").textContent = formatRM(summary.toPayNow);
+      document.getElementById("summaryBalance").textContent = formatRM(summary.balanceDue);
+
+      // Slip reminder shown ONLY for DuitNow orders
+      const slipReminder = document.getElementById("summarySlipReminder");
+      if (summary.paymentMethod === "duitnow") {
+        slipReminder.classList.remove("hidden");
+      } else {
+        slipReminder.classList.add("hidden");
+      }
+
+      // Wire WhatsApp URL
+      const waText = buildWhatsAppOrderMessage(summary);
+      document.getElementById("sendOrderWaBtn").href = `${CONFIG.WA_BASE}?text=${encodeURIComponent(waText)}`;
+
+      const modal = document.getElementById("summaryModalOverlay");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      modal.setAttribute("aria-hidden", "false");
+    }
+
+    function closeOrderSummaryModal() {
+      const modal = document.getElementById("summaryModalOverlay");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      modal.setAttribute("aria-hidden", "true");
+    }
+
+    /**
+     * Draws a clean, high-resolution PNG Order Summary on HTML5 Canvas
+     */
+    function downloadSummaryPng() {
+      const s = state.currentSummary;
+      if (!s) return;
+
+      const scale = 2;
+      const width = 640;
+      const lineHeight = 28;
+      const extraSlipHeight = s.paymentMethod === "duitnow" ? 42 : 0;
+      const extraNotesHeight = s.notes ? 34 : 0;
+      const height = 430 + (s.lines.length * 36) + extraSlipHeight + extraNotesHeight;
+
+      const canvas = document.createElement("canvas");
+      canvas.width = width * scale;
+      canvas.height = height * scale;
+      const ctx = canvas.getContext("2d");
+      ctx.scale(scale, scale);
+
+      // Warm cream background
+      ctx.fillStyle = "#FAF3E6";
+      ctx.fillRect(0, 0, width, height);
+
+      // Inner card
+      ctx.fillStyle = "#FFFAF0";
+      ctx.strokeStyle = "#DCCDB0";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(24, 24, width - 48, height - 48, 24);
+      ctx.fill();
+      ctx.stroke();
+
+      let y = 66;
+      const left = 52;
+      const right = width - 52;
+
+      // Brand header
+      ctx.fillStyle = "#3B2B20";
+      ctx.font = "bold 26px Georgia, serif";
+      ctx.fillText(CONFIG.CAFE_NAME, left, y);
+
+      // Status pill text
+      ctx.fillStyle = "#764E30";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "right";
+      ctx.fillText(t("summaryStatusTag"), right, y - 4);
+      ctx.textAlign = "left";
+
+      y += 28;
+      ctx.fillStyle = "#645240";
+      ctx.font = "13px sans-serif";
+      ctx.fillText(`${t("orderRefLabel")}: ${s.orderRef}   ·   ${s.timestamp}`, left, y);
+
+      // Divider
+      y += 20;
+      ctx.strokeStyle = "#DCCDB0";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(left, y);
+      ctx.lineTo(right, y);
+      ctx.stroke();
+
+      // Customer & fulfillment
+      y += 26;
+      ctx.fillStyle = "#3B2B20";
+      ctx.font = "14px sans-serif";
+      ctx.fillText(`${t("customerLabel")}: ${s.custName} (${s.custPhone})`, left, y);
+      y += 24;
+      ctx.fillText(`${t("fulfillmentShortLabel")}: ${s.fulfillment}`, left, y);
+      y += 24;
+      ctx.fillText(`${t("paymentShortLabel")}: ${s.paymentLabel}`, left, y);
+
+      if (s.notes) {
+        y += 24;
+        ctx.fillStyle = "#645240";
+        ctx.fillText(`${t("notesShortLabel")}: ${s.notes}`, left, y);
+      }
+
+      // Items divider
+      y += 20;
+      ctx.beginPath();
+      ctx.moveTo(left, y);
+      ctx.lineTo(right, y);
+      ctx.stroke();
+
+      y += 26;
+      ctx.fillStyle = "#645240";
+      ctx.font = "bold 12px sans-serif";
+      ctx.fillText(t("itemsHeading").toUpperCase(), left, y);
+
+      y += 24;
+      ctx.font = "14px sans-serif";
+      s.lines.forEach((l) => {
+        ctx.fillStyle = "#3B2B20";
+        const label = `${l.qty}x ${l.title}${l.option ? ` (${l.option})` : ""}`;
+        ctx.fillText(label, left, y);
+        ctx.textAlign = "right";
+        ctx.fillText(formatRM(l.lineTotal), right, y);
+        ctx.textAlign = "left";
+        y += 32;
+      });
+
+      // Totals divider
+      ctx.beginPath();
+      ctx.moveTo(left, y - 8);
+      ctx.lineTo(right, y - 8);
+      ctx.stroke();
+
+      y += 18;
+      ctx.fillStyle = "#645240";
+      ctx.font = "14px sans-serif";
+      ctx.fillText(t("subtotalLabel"), left, y);
+      ctx.textAlign = "right";
+      ctx.fillText(formatRM(s.subtotal), right, y);
+      ctx.textAlign = "left";
+
+      y += lineHeight;
+      ctx.fillStyle = "#764E30";
+      ctx.font = "bold 17px sans-serif";
+      ctx.fillText(t("toPayNowLabel"), left, y);
+      ctx.textAlign = "right";
+      ctx.fillText(formatRM(s.toPayNow), right, y);
+      ctx.textAlign = "left";
+
+      y += 24;
+      ctx.fillStyle = "#645240";
+      ctx.font = "13px sans-serif";
+      ctx.fillText(t("balanceDueLabel"), left, y);
+      ctx.textAlign = "right";
+      ctx.fillText(formatRM(s.balanceDue), right, y);
+      ctx.textAlign = "left";
+
+      if (s.paymentMethod === "duitnow") {
+        y += 34;
+        ctx.fillStyle = "#4A5E38";
+        ctx.font = "bold 13px sans-serif";
+        ctx.fillText(t("slipReminderLine"), left, y);
+      }
+
+      // Mandatory confirmation line
+      y += 36;
+      ctx.fillStyle = "#645240";
+      ctx.font = "italic 12px sans-serif";
+      ctx.fillText(t("summaryDisclaimer"), left, y);
+
+      try {
+        const link = document.createElement("a");
+        link.download = `${s.orderRef}.png`;
+        link.href = canvas.toDataURL("image/png");
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast(t("toastPngSaved"));
+      } catch (err) {
+        showToast(t("toastPngSaved"));
+      }
+    }
+
+    async function shareSummary() {
+      const s = state.currentSummary;
+      if (!s) return;
+      const text = buildWhatsAppOrderMessage(s);
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: `${CONFIG.CAFE_NAME} · ${s.orderRef}`,
+            text
+          });
+          showToast(t("toastShared"));
+          return;
+        } catch (e) {
+          // User cancelled or preview sandbox blocked share — fall back gracefully
+        }
+      }
+
+      copyTextToClipboard(text);
+      showToast(t("toastShareCopied"));
+    }
+
+    /**
+     * =========================================================================
+     * 11. LANGUAGE SWITCHER & PERSISTENCE (Wrapped in try/catch)
+     * =========================================================================
+     */
+    function applyLanguage(lang) {
+      if (!I18N[lang]) lang = "en";
+      state.lang = lang;
+      document.documentElement.lang = lang === "zh" ? "zh-Hans" : lang;
+
+      try {
+        localStorage.setItem("stay_cafe_lang", lang);
+      } catch (e) {
+        // Storage blocked in sandboxed preview — ignore safely
+      }
+
+      // Update active button styles
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        const active = btn.dataset.lang === lang;
+        btn.className = `lang-btn whitespace-nowrap px-2 sm:px-2.5 py-1 rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+          active ? "bg-primary text-card" : "text-muted hover:text-roast"
+        }`;
+      });
+
+      // Translate all data-i18n text nodes
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (I18N[lang][key]) {
+          el.textContent = I18N[lang][key];
+        }
+      });
+
+      // Translate placeholders
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        if (I18N[lang][key]) {
+          el.setAttribute("placeholder", I18N[lang][key]);
+        }
+      });
+
+      renderHighlightBadges();
+      updateHoursStatusUI();
+      renderCategoryTabs();
+      renderMenuGrid();
+      updateReservationConstraints();
+      updateBagUI();
+    }
+
+    /**
+     * =========================================================================
+     * 12. SCROLL REVEAL & MOBILE FLOATING NAV PILL
+     * =========================================================================
+     */
+    function initScrollReveal() {
+      const targets = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window)) {
+        targets.forEach((el) => el.classList.add("is-visible"));
+        return;
+      }
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      targets.forEach((el) => observer.observe(el));
+    }
+
+    function setMobileNavActive(index) {
+      const pill = document.getElementById("mobileNavPill");
+      if (pill) {
+        pill.style.transform = `translateX(${index * 100}%)`;
+      }
+      document.querySelectorAll(".mobile-nav-item").forEach((item, idx) => {
+        if (idx === index) {
+          item.classList.remove("text-muted");
+          item.classList.add("text-roast");
+        } else {
+          item.classList.remove("text-roast");
+          item.classList.add("text-muted");
+        }
+      });
+    }
+
+    function initMobileNav() {
+      const items = document.querySelectorAll(".mobile-nav-item");
+      items.forEach((item, idx) => {
+        item.addEventListener("click", () => {
+          setMobileNavActive(idx);
+        });
+      });
+
+      // Sync active pill on scroll
+      const sections = [
+        { id: "menu", index: 0 },
+        { id: "reserve", index: 1 },
+        { id: "location", index: 3 }
+      ];
+      window.addEventListener("scroll", () => {
+        const scrollPos = window.scrollY + window.innerHeight * 0.4;
+        for (let i = sections.length - 1; i >= 0; i--) {
+          const sec = document.getElementById(sections[i].id);
+          if (sec && sec.offsetTop <= scrollPos) {
+            setMobileNavActive(sections[i].index);
+            break;
+          }
+        }
+      }, { passive: true });
+    }
+
+    /**
+     * =========================================================================
+     * 13. BOOTSTRAP ON LOAD
+     * =========================================================================
+     */
+    window.addEventListener("load", () => {
+      // Always start at top on load
+      window.scrollTo(0, 0);
+
+      initConfigBindings();
+      initReservationForm();
+      initScrollReveal();
+      initMobileNav();
+
+      // Restore language preference safely
+      let savedLang = "en";
+      try {
+        const stored = localStorage.getItem("stay_cafe_lang");
+        if (stored && I18N[stored]) savedLang = stored;
+      } catch (e) {
+        savedLang = "en";
+      }
+      applyLanguage(savedLang);
+
+      // Language buttons
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+      });
+
+      // Bag drawer open/close
+      document.getElementById("openBagHeaderBtn").addEventListener("click", openBagDrawer);
+      document.getElementById("closeBagBtn").addEventListener("click", closeBagDrawer);
+      document.getElementById("bagBackdrop").addEventListener("click", closeBagDrawer);
+
+      // Customer fields live validation
+      document.getElementById("custName").addEventListener("input", updateReviewButtonState);
+      document.getElementById("custPhone").addEventListener("input", updateReviewButtonState);
+
+      // Payment method & plan toggles
+      document.getElementById("payDuitNowBtn").addEventListener("click", () => {
+        state.paymentMethod = "duitnow";
+        updateBagUI();
+      });
+      document.getElementById("payCounterBtn").addEventListener("click", () => {
+        state.paymentMethod = "counter";
+        updateBagUI();
+      });
+      document.getElementById("planDepositBtn").addEventListener("click", () => {
+        state.paymentPlan = "deposit";
+        updateBagUI();
+      });
+      document.getElementById("planFullBtn").addEventListener("click", () => {
+        state.paymentPlan = "full";
+        updateBagUI();
+      });
+
+      // Copy bank account
+      document.getElementById("copyBankBtn").addEventListener("click", () => {
+        copyTextToClipboard(CONFIG.BANK_ACCOUNT);
+        showToast(t("toastCopied"));
+      });
+
+      // Review Order Summary modal
+      document.getElementById("reviewOrderBtn").addEventListener("click", openOrderSummaryModal);
+      document.getElementById("closeSummaryModalBtn").addEventListener("click", closeOrderSummaryModal);
+      document.getElementById("summaryBackdrop").addEventListener("click", closeOrderSummaryModal);
+      document.getElementById("savePngBtn").addEventListener("click", downloadSummaryPng);
+      document.getElementById("shareSummaryBtn").addEventListener("click", shareSummary);
+
+      // Escape key closes drawer/modal
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          // close only the top-most layer: modal first, then drawer
+          const modal = document.getElementById("summaryModalOverlay");
+          if (!modal.classList.contains("hidden")) {
+            closeOrderSummaryModal();
+          } else if (!document.getElementById("bagDrawerOverlay").classList.contains("hidden")) {
+            closeBagDrawer();
+          }
+        }
+      });
+    });
+  </script>
+<script id="refine-js">
+
+window.__REFINE_ADAPTER = {
+  openBag: "openBagDrawer", addFn: "addToBag", hideZeroBadge: false,
+  lang: function () { return state.lang; },
+  fmt: function (n) { return formatRM(n); },
+  addLabel: function () { return t("addToBag"); },
+  describe: function (id) {
+    var it = MENU_ITEMS.find(function (m) { return m.id === id; });
+    if (!it || !it.options || !it.options.length) return null;
+    return {
+      title: getItemTitle(it), desc: getItemDesc(it),
+      groups: [{ key: "opt", kind: it.optionType || "option",
+        options: it.options.map(function (o) { return { id: o.id, label: getOptionLabel(o), price: o.price }; }) }],
+      price: function (s) { var o = it.options.find(function (x) { return x.id === s.opt; }) || it.options[0]; return o.price; }
+    };
+  },
+  commit: function (id, s) { state.selectedOptions[id] = s.opt; window.__REFINE_ADAPTER.origAdd(id); }
+};
+// show the lowest price on cards; the picker shows each variant's own price
+window.getActiveItemPrice = function (item) {
+  return item.options && item.options.length ? Math.min.apply(null, item.options.map(function (o) { return o.price; })) : item.price;
+};
+// old nav logic replaced by the new one
+window.setMobileNavActive = function () {};
+window.initMobileNav = function () {};
+
+(function () {
+  'use strict';
+  var A = window.__REFINE_ADAPTER;
+  var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Bottom navigation: measured sliding pill + scroll-spy ---------- */
+  function initNav() {
+    var nav = document.getElementById('mnav');
+    if (!nav) return;
+    var pill = nav.querySelector('.mn-pill');
+    var items = Array.prototype.slice.call(nav.querySelectorAll('.mn-item'));
+    var tabs = items.filter(function (i) { return i.dataset.target !== 'bag'; });
+    var active = null, locked = false, lockTimer = 0, ticking = false;
+
+    function place(animate) {
+      if (!active) return;
+      if (!animate) pill.style.transition = 'none';
+      pill.style.width = active.offsetWidth + 'px';
+      pill.style.transform = 'translate3d(' + active.offsetLeft + 'px,0,0)';
+      if (!animate) { void pill.offsetWidth; pill.style.transition = ''; }
+    }
+    function setActive(el, animate) {
+      if (el === active) return;
+      var first = !active;
+      active = el;
+      items.forEach(function (i) {
+        var on = i === el;
+        i.classList.toggle('is-active', on);
+        if (on) i.setAttribute('aria-current', 'true'); else i.removeAttribute('aria-current');
+      });
+      place(animate !== false && !first);
+    }
+    function spy() {
+      ticking = false;
+      if (locked) return;
+      var line = window.innerHeight * 0.4, cur = tabs[0];
+      tabs.forEach(function (t) {
+        var s = document.getElementById(t.dataset.target);
+        if (s && s.getBoundingClientRect().top <= line) cur = t;
+      });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = tabs[tabs.length - 1];
+      setActive(cur);
+    }
+    function unlockSoon(ms) {
+      clearTimeout(lockTimer);
+      lockTimer = setTimeout(function () { locked = false; spy(); }, ms);
+    }
+    window.addEventListener('scroll', function () {
+      if (locked) unlockSoon(150);
+      if (!ticking) { ticking = true; requestAnimationFrame(spy); }
+    }, { passive: true });
+
+    nav.addEventListener('click', function (e) {
+      var it = e.target.closest('.mn-item');
+      if (!it) return;
+      e.preventDefault();
+      var target = it.dataset.target;
+      if (target === 'bag') { if (typeof window[A.openBag] === 'function') window[A.openBag](); return; }
+      var sec = document.getElementById(target);
+      if (!sec) return;
+      locked = true; unlockSoon(1300);
+      setActive(it);
+      sec.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    });
+
+    // badge: bump on change, hide at zero
+    var badge = nav.querySelector('.mn-badge, #mobileBagBadge, #mobile-bag-badge, #mobileBagCount');
+    if (badge && 'MutationObserver' in window) {
+      var last = badge.textContent;
+      new MutationObserver(function () {
+        var txt = badge.textContent.trim();
+        if (A.hideZeroBadge) badge.hidden = (txt === '0' || txt === '');
+        if (txt !== last && txt !== '0') { badge.classList.remove('mn-bump'); void badge.offsetWidth; badge.classList.add('mn-bump'); }
+        last = txt;
+      }).observe(badge, { childList: true, characterData: true, subtree: true });
+      if (A.hideZeroBadge) badge.hidden = (badge.textContent.trim() === '0');
+    }
+
+    setActive(tabs[0], false); spy();
+    if ('ResizeObserver' in window) new ResizeObserver(function () { place(false); }).observe(nav);
+    window.addEventListener('resize', function () { place(false); });
+    window.addEventListener('load', function () { place(false); spy(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { place(false); });
+  }
+
+  /* ---------- Variant picker sheet ---------- */
+  var L = {
+    en: { pick: 'Choose your option', close: 'Close', temp: 'Temperature', tea: 'Tea blend', flavor: 'Flavor', size: 'Size', option: 'Choose one' },
+    zh: { pick: '请选择款式', close: '关闭', temp: '温度', tea: '茶款', flavor: '口味', size: '份量', option: '请选择' },
+    ms: { pick: 'Pilih pilihan anda', close: 'Tutup', temp: 'Suhu', tea: 'Jenis teh', flavor: 'Perisa', size: 'Saiz', option: 'Pilih satu' }
+  };
+  function tr(k) { var l = L[A.lang()] || L.en; return l[k] || L.en[k] || k; }
+
+  var ICON_HOT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v2M14 2v2M6 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/></svg>';
+  var ICON_COLD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4.9 7l14.2 10M19.1 7 4.9 17"/><path d="m9.5 3.5 2.5 2 2.5-2M9.5 20.5l2.5-2 2.5 2"/></svg>';
+  var ICON_LEAF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>';
+  var ICON_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+  var ICON_X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+  var ICON_PLUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+
+  function iconFor(group, opt) {
+    var id = String(opt.id).toLowerCase();
+    if (group.kind === 'temp') return /ice|cold|ais|sejuk/.test(id) ? ICON_COLD : ICON_HOT;
+    if (group.kind === 'tea') return ICON_LEAF;
+    return '';
+  }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+  var root, sheet, cta, ctaPrice, ctaLabel, groupsEl, titleEl, descEl, kickerEl, closeBtn;
+  var cur = null, sel = {}, lastFocus = null, hideTimer = 0;
+
+  function build() {
+    root = document.createElement('div');
+    root.className = 'vs'; root.id = 'variantSheet'; root.setAttribute('aria-hidden', 'true');
+    root.innerHTML =
+      '<div class="vs-backdrop" data-vs-close></div>' +
+      '<section class="vs-sheet" role="dialog" aria-modal="true" aria-labelledby="vsTitle">' +
+        '<div class="vs-grab"></div>' +
+        '<header class="vs-head"><div><p class="vs-kicker" id="vsKicker"></p><h2 class="vs-title" id="vsTitle"></h2></div>' +
+        '<button type="button" class="vs-x" data-vs-close>' + ICON_X + '</button></header>' +
+        '<p class="vs-desc" id="vsDesc"></p>' +
+        '<div class="vs-groups" id="vsGroups"></div>' +
+        '<footer class="vs-foot"><button type="button" class="vs-cta" id="vsConfirm"><span class="vs-cta-l">' + ICON_PLUS + '<span id="vsCtaLabel"></span></span><span id="vsCtaPrice"></span></button></footer>' +
+      '</section>';
+    document.body.appendChild(root);
+    sheet = root.querySelector('.vs-sheet');
+    cta = root.querySelector('#vsConfirm'); ctaPrice = root.querySelector('#vsCtaPrice'); ctaLabel = root.querySelector('#vsCtaLabel');
+    groupsEl = root.querySelector('#vsGroups'); titleEl = root.querySelector('#vsTitle');
+    descEl = root.querySelector('#vsDesc'); kickerEl = root.querySelector('#vsKicker'); closeBtn = root.querySelector('.vs-x');
+
+    root.addEventListener('click', function (e) {
+      if (e.target.closest('[data-vs-close]')) { close(); return; }
+      var o = e.target.closest('.vs-opt');
+      if (o) { choose(o.dataset.group, o.dataset.opt); }
+    });
+    cta.addEventListener('click', confirm);
+    document.addEventListener('keydown', function (e) {
+      if (!root.classList.contains('is-open')) return;
+      if (e.key === 'Escape') { e.stopPropagation(); close(); }
+      if (e.key === 'Tab') {
+        var f = sheet.querySelectorAll('button:not([disabled])');
+        if (!f.length) return;
+        var a = f[0], z = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+        else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+      }
+    }, true);
+  }
+
+  function updatePrice() {
+    ctaPrice.textContent = A.fmt(cur.price(sel));
+  }
+  function choose(gk, oid) {
+    sel[gk] = oid;
+    groupsEl.querySelectorAll('.vs-opt[data-group="' + gk + '"]').forEach(function (b) {
+      b.setAttribute('aria-checked', String(b.dataset.opt === oid));
+    });
+    updatePrice();
+  }
+
+  function open(itemId) {
+    var d = A.describe(itemId);
+    if (!d) return false;
+    if (!root) build();
+    cur = d; cur.id = itemId; sel = {};
+    kickerEl.textContent = tr('pick');
+    titleEl.textContent = d.title;
+    descEl.textContent = d.desc || ''; descEl.style.display = d.desc ? '' : 'none';
+    closeBtn.setAttribute('aria-label', tr('close'));
+    ctaLabel.textContent = A.addLabel();
+
+    groupsEl.innerHTML = d.groups.map(function (g) {
+      sel[g.key] = g.options[0].id;
+      var list = g.options.length > 4 || g.options.some(function (o) { return String(o.label).length > 18; });
+      return '<div class="vs-group" role="radiogroup" aria-label="' + esc(tr(g.kind)) + '">' +
+        '<p class="vs-glabel">' + esc(tr(g.kind)) + '</p>' +
+        '<div class="vs-opts' + (list ? ' is-list' : '') + '">' +
+        g.options.map(function (o, i) {
+          var ic = iconFor(g, o);
+          return '<button type="button" class="vs-opt" role="radio" aria-checked="' + (i === 0) + '" data-group="' + esc(g.key) + '" data-opt="' + esc(o.id) + '">' +
+            (ic ? '<span class="vs-ico">' + ic + '</span>' : '') +
+            '<span class="vs-olabel">' + esc(o.label) +
+            (o.price != null ? '<span class="vs-oprice">' + esc(A.fmt(o.price)) + '</span>' : '') + '</span>' +
+            '<span class="vs-check">' + ICON_CHECK + '</span></button>';
+        }).join('') + '</div></div>';
+    }).join('');
+    updatePrice();
+
+    lastFocus = document.activeElement;
+    clearTimeout(hideTimer);
+    root.setAttribute('aria-hidden', 'false');
+    document.documentElement.classList.add('vs-lock');
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      root.classList.add('is-open');
+      var first = groupsEl.querySelector('.vs-opt'); if (first) first.focus({ preventScroll: true });
+    }); });
+    return true;
+  }
+  function close() {
+    if (!root || !root.classList.contains('is-open')) return;
+    root.classList.remove('is-open');
+    root.setAttribute('aria-hidden', 'true');
+    hideTimer = setTimeout(function () { document.documentElement.classList.remove('vs-lock'); }, 50);
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function confirm() {
+    var id = cur.id, s = Object.assign({}, sel);
+    close();
+    A.commit(id, s);
+  }
+
+  /* hook the site's own add-to-bag function: items with options → open picker, others → add straight away */
+  var orig = window[A.addFn];
+  window[A.addFn] = function (itemId) {
+    if (!open(itemId)) return orig.apply(this, arguments);
+  };
+  A.origAdd = orig;
+
+  if (A.after) A.after();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initNav); else initNav();
+})();
+
+</script>
+</body>
+</html>
