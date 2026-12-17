@@ -41,6 +41,8 @@
 
 - 2026-12-17 GIT: created PRIVATE repo https://github.com/hstudio24/sabah-demo-sites (starter `main` with a README). Kit pushed on branch `kit-setup` and opened as a pull request; merging it to main publishes `sites/` via GitHub Pages (needs Pages enabled, source = GitHub Actions; Pages on a private repo needs a paid GitHub plan). `.claude/settings.local.json` is git-ignored. Before going live the WhatsApp numbers in the two older demos were replaced with the placeholder +60 00-000 0000 (wa.me/60000000000, not reachable). The real numbers are NOT in the repo: put each real number back in that site's CONFIG only after the owner agrees. A GitHub Pages site is public even from a private repo
 
+- 2026-12-17 LIVE: PR #1 squash-merged to main, Pages created with source GitHub Actions (private repo, plan allows it), deploy succeeded. Live: https://hstudio24.github.io/sabah-demo-sites/kopi-kabut/ , /stay-cafe/ , /tampat-do-aman/ (all 3 return 200, noindex, DEMO banner, no real phone numbers). Work from now on: new branch -> pull request -> merge (never push to main)
+
 ## NOT verified yet
 - Visual look of base.html (only crash/overflow checked, no screenshot review)
 - `--photos` check not run (base.html has no photos)
