@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kopi Kabut (DEMO)</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- FONTS: replace per business (heading, body, and Noto Sans SC for Chinese) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600&family=Noto+Sans+SC:wght@400;600&display=swap" rel="stylesheet">
+<script>
+/* THEME (Kopi Kabut: misty highland, cool slate + ember). The ONLY place colours live (see docs/concept.md).
+   Use tokens in the page (bg-primary, text-muted ...). No loose hex colours elsewhere. */
+tailwind.config = {
+  theme: { extend: {
+    colors: {
+      bg: '#EEF1F2', card: '#FFFFFF', tint: '#DCE3E6', border: '#C5CFD3',
+      text: '#1B2428', muted: '#4F5E65',
+      primary: '#2F4858', primaryDark: '#22363F',
+      accent: '#B5541F', accentLight: '#F6DFCC'
+    },
+    fontFamily: {
+      display: ['Young Serif', 'Noto Sans SC', 'serif'],
+      body: ['Figtree', 'Noto Sans SC', 'sans-serif']
+    }
+  } }
+};
+</script>
+<style>
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto !important; } }
+  html { scroll-behavior: smooth; }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+  #siteHeader { transition: transform .3s ease; }
+  #siteHeader.hdr-hide { transform: translateY(-100%); }
+  @media (prefers-reduced-motion: reduce) { #siteHeader { transition: none; } }
+  body { padding-bottom: 4.5rem; }
+  @media (min-width: 768px) { body { padding-bottom: 0; } }
+</style>
+</head>
+<body class="bg-bg text-text font-body antialiased">
+
+<!-- DEMO banner: keep until the owner approves publishing -->
+<div id="demoBanner" class="bg-amber-100 text-amber-900 text-center text-sm font-semibold px-4 py-2" data-i18n="demoBanner">DEMO ONLY: design preview, not a real shop.</div>
+
+<!-- MODULE: order-bag (table QR / dine-in bar: shown only when the page is opened with ?table=5) -->
+<div id="tableBar" data-module="orderBag" class="hidden bg-primary text-card text-center text-sm font-semibold py-2 px-4"></div>
+
+<!-- HEADER -->
+<header id="siteHeader" class="sticky top-0 z-40 bg-card/95 backdrop-blur border-b border-border">
+  <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
+    <a href="#top" class="flex items-center gap-2 min-w-0">
+      <span class="w-8 h-8 rounded-full bg-primary text-card hidden min-[360px]:grid place-items-center font-display text-sm shrink-0" data-cfg="monogram">KK</span>
+      <span class="font-display text-base sm:text-lg truncate" data-cfg="name">Kopi Kabut</span>
+    </a>
+    <nav class="hidden md:flex gap-6 text-sm font-semibold text-muted" aria-label="Main">
+      <a href="#menu" data-i18n="navMenu" data-module="orderBag">Menu</a>
+      <a href="#reserve" data-i18n="navReserve" data-module="enquiry">Reserve</a>
+      <a href="#location" data-i18n="navLocation">Location</a>
+    </nav>
+    <div class="flex items-center gap-2">
+      <div class="flex rounded-full border border-border overflow-hidden text-xs font-semibold" role="group" aria-label="Language">
+        <button type="button" class="langBtn whitespace-nowrap px-2 sm:px-2.5 py-1.5" data-lang="en">EN</button>
+        <button type="button" class="langBtn whitespace-nowrap px-2 sm:px-2.5 py-1.5" data-lang="ms">BM</button>
+        <button type="button" class="langBtn whitespace-nowrap px-2 sm:px-2.5 py-1.5" data-lang="zh">中文</button>
+      </div>
+      <button type="button" id="openBagBtn" data-module="orderBag" class="relative inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-primary hover:bg-primaryDark text-card text-sm font-semibold px-3 sm:px-3.5 py-1.5">
+        <svg class="w-4 h-4 sm:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        <span data-i18n="bag" class="sr-only sm:not-sr-only">Order Bag</span>
+        <span id="bagCount" class="inline-block min-w-5 text-center rounded-full bg-accent text-card text-xs px-1.5">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="max-w-6xl mx-auto px-4 pt-5 pb-10">
+    <div class="relative rounded-3xl overflow-hidden bg-tint min-h-[320px] sm:min-h-[420px] flex items-end">
+      <img id="heroImg" class="absolute inset-0 w-full h-full object-cover hidden" width="1600" height="900" alt="" fetchpriority="high">
+      <div class="absolute inset-0 bg-gradient-to-t from-text/80 via-text/30 to-transparent"></div>
+      <div class="relative p-6 sm:p-10 text-card max-w-2xl">
+        <span class="inline-block text-xs font-semibold uppercase tracking-wider bg-accent px-3 py-1 rounded-full mb-3" data-i18n="heroBadge">Tenom highland coffee</span>
+        <h1 class="font-display text-3xl sm:text-5xl leading-tight mb-3" data-i18n="heroTitle">Slow coffee, wrapped in highland mist</h1>
+        <p class="text-base sm:text-lg mb-5" data-i18n="heroSubtitle">Choose what you like, send your order on WhatsApp, and we will confirm it with you.</p>
+        <div class="flex flex-wrap gap-3">
+          <a href="#menu" data-module="orderBag" class="rounded-full bg-primary hover:bg-primaryDark px-5 py-2.5 font-semibold" data-i18n="ctaMenu">Explore Menu</a>
+          <a href="#reserve" data-module="enquiry" class="rounded-full bg-card text-text px-5 py-2.5 font-semibold" data-i18n="ctaReserve">Reserve</a>
+        </div>
+      </div>
+    </div>
+    <div class="mt-4 grid sm:grid-cols-3 gap-3 text-sm">
+      <div class="rounded-2xl bg-card border border-border p-4">
+        <div class="font-semibold" data-i18n="todayHours">Today's hours</div>
+        <div class="text-muted"><span id="todayText"></span> <span id="openPill" class="ml-1 rounded-full bg-accentLight text-text px-2 py-0.5 text-xs font-semibold"></span></div>
+      </div>
+      <div class="rounded-2xl bg-card border border-border p-4">
+        <div class="font-semibold" data-i18n="address">Address</div>
+        <div class="text-muted" data-cfg="address">Sample address, Tenom, Sabah</div>
+      </div>
+      <div class="rounded-2xl bg-card border border-border p-4">
+        <div class="font-semibold">WhatsApp</div>
+        <div class="text-muted" data-cfg="waDisplay">sample number</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODULE: order-bag (menu) -->
+  <section id="menu" data-module="orderBag" class="max-w-6xl mx-auto px-4 py-10 scroll-mt-16 reveal">
+    <h2 class="font-display text-3xl" data-i18n="menuTitle">Menu</h2>
+    <p class="text-muted mt-2" data-i18n="menuSubtitle">Choose an option, add it to your Order Bag, and send your order to us on WhatsApp.</p>
+    <p class="text-xs text-muted italic mt-1" data-i18n="samplePrices">Sample prices and tags for demo only.</p>
+    <div id="catTabs" class="flex gap-2 overflow-x-auto py-4" role="tablist" aria-label="Categories"></div>
+    <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+  </section>
+
+  <!-- MODULE: enquiry-form (table, pre-order, appointment, quote) -->
+  <section id="reserve" data-module="enquiry" class="max-w-3xl mx-auto px-4 py-10 scroll-mt-16 reveal">
+    <h2 class="font-display text-3xl" data-i18n="reserveTitle">Reserve or Pre-Order</h2>
+    <p class="text-muted mt-2 mb-5" data-i18n="reserveSubtitle">Tell us what you need and send it on WhatsApp. We will confirm it with you.</p>
+    <form id="reserveForm" novalidate class="space-y-4 bg-card border border-border rounded-2xl p-5">
+      <label class="block text-sm font-semibold"><span data-i18n="fName">Your Name</span> *
+        <input id="rName" required class="mt-1 w-full rounded-xl border border-border px-3 py-2 bg-bg font-normal"></label>
+      <label class="block text-sm font-semibold"><span data-i18n="fPhone">WhatsApp / Phone</span> *
+        <input id="rPhone" type="tel" required class="mt-1 w-full rounded-xl border border-border px-3 py-2 bg-bg font-normal"></label>
+      <label class="block text-sm font-semibold"><span data-i18n="fType">Request Type</span> *
+        <select id="rType" class="mt-1 w-full rounded-xl border border-border px-3 py-2 bg-bg font-normal">
+          <option value="table" data-i18n="typeTable">Table Reservation</option>
+          <option value="preorder" data-i18n="typePreorder">Pre-Order</option>
+        </select></label>
+      <div class="grid grid-cols-2 gap-3">
+        <label class="block text-sm font-semibold"><span data-i18n="fDate">Date</span> *
+          <input id="rDate" type="date" required class="mt-1 w-full rounded-xl border border-border px-3 py-2 bg-bg font-normal"></label>
+        <label class="block text-sm font-semibold"><span data-i18n="fTime">Time</span> *
+          <input id="rTime" type="time" required value="12:00" class="mt-1 w-full rounded-xl border border-border px-3 py-2 bg-bg font-normal"></label>
+      </div>
+      <label class="block text-sm font-semibold"><span data-i18n="fGuests">Number of guests or quantity</span>
+        <input id="rGuests" class="mt-1 w-full rounded-xl border border-border px-3 py-2 bg-bg font-normal"></label>
+      <label class="block text-sm font-semibold"><span data-i18n="fNotes">Notes</span>
+        <textarea id="rNotes" rows="2" class="mt-1 w-full rounded-xl border border-border px-3 py-2 bg-bg font-normal"></textarea></label>
+      <p id="rHint" class="text-sm text-muted"></p>
+      <p id="rError" role="alert" class="hidden text-sm font-semibold text-primaryDark bg-accentLight rounded-xl px-3 py-2"></p>
+      <button type="submit" class="w-full rounded-full bg-primary hover:bg-primaryDark text-card font-semibold py-3" data-i18n="sendWa">Send via WhatsApp</button>
+    </form>
+  </section>
+
+  <!-- CORE: hours and location -->
+  <section id="location" class="max-w-6xl mx-auto px-4 py-10 scroll-mt-16 reveal">
+    <h2 class="font-display text-3xl mb-4" data-i18n="locTitle">Visit Us</h2>
+    <div class="grid md:grid-cols-2 gap-5">
+      <div class="rounded-2xl bg-card border border-border p-5">
+        <p class="font-semibold" data-cfg="address">Sample address, Tenom, Sabah</p>
+        <p id="pickupNote" class="text-muted text-sm mt-2" data-i18n="pickupNote">Self-pickup available.</p>
+        <a id="mapsLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-block mt-4 rounded-full bg-primary hover:bg-primaryDark text-card font-semibold px-5 py-2.5" data-i18n="maps">Open in Google Maps</a>
+      </div>
+      <div class="rounded-2xl bg-card border border-border p-5">
+        <h3 class="font-display text-xl mb-3" data-i18n="hoursTitle">Opening Hours</h3>
+        <div id="hoursRows" class="space-y-1"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODULE: owner-pitch (hidden: open the page with ?owner or #owner-demo to show it to the owner) -->
+  <section id="owner-demo" data-module="ownerPitch" class="hidden max-w-4xl mx-auto px-4 py-10 scroll-mt-16">
+    <div class="rounded-3xl border-2 border-dashed border-accent bg-card p-5 sm:p-8 space-y-6">
+      <div>
+        <span class="inline-block text-xs font-bold uppercase tracking-wider bg-accentLight rounded-full px-3 py-1" data-i18n="ownTag">Owner view</span>
+        <h2 class="font-display text-2xl sm:text-3xl mt-2" data-i18n="ownTitle">What direct orders could save you</h2>
+        <p class="text-sm text-muted mt-1" data-i18n="ownNote">Estimate only.</p>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-3 text-sm">
+        <label class="block font-semibold"><span data-i18n="ownOrders">Orders through apps per month</span>
+          <input id="ownOrders" type="number" min="0" class="mt-1 w-full rounded-xl border border-border px-3 py-2 bg-bg font-normal"></label>
+        <label class="block font-semibold"><span data-i18n="ownAov">Average order (RM)</span>
+          <input id="ownAov" type="number" min="0" class="mt-1 w-full rounded-xl border border-border px-3 py-2 bg-bg font-normal"></label>
+        <label class="block font-semibold"><span data-i18n="ownComm">App commission (%)</span>
+          <input id="ownComm" type="number" min="0" max="100" class="mt-1 w-full rounded-xl border border-border px-3 py-2 bg-bg font-normal"></label>
+        <label class="block font-semibold"><span data-i18n="ownShare">Share that could order direct (%)</span>
+          <input id="ownShare" type="number" min="0" max="100" class="mt-1 w-full rounded-xl border border-border px-3 py-2 bg-bg font-normal"></label>
+      </div>
+      <div class="grid sm:grid-cols-3 gap-3 text-center">
+        <div class="rounded-2xl bg-bg p-4"><div class="text-xs text-muted" data-i18n="ownNow">Paid to apps each month</div><div id="ownNowVal" class="font-display text-2xl mt-1"></div></div>
+        <div class="rounded-2xl bg-bg p-4"><div class="text-xs text-muted" data-i18n="ownSaveMonth">Could keep each month</div><div id="ownSaveMonthVal" class="font-display text-2xl mt-1 text-primary"></div></div>
+        <div class="rounded-2xl bg-accentLight p-4"><div class="text-xs text-muted" data-i18n="ownSaveYear">Could keep each year</div><div id="ownSaveYearVal" class="font-display text-2xl mt-1"></div></div>
+      </div>
+      <p class="text-xs text-muted" data-i18n="ownDisclaimer">This is an estimate, not a promise.</p>
+      <div class="border-t border-border pt-5 grid sm:grid-cols-[auto_1fr] gap-5 items-center">
+        <div class="mx-auto sm:mx-0 w-44 rounded-2xl border border-border bg-bg p-3 text-center text-text">
+          <div id="signTable" class="font-display text-xl"></div>
+          <div class="relative w-32 h-32 mx-auto my-2 bg-card rounded-lg p-1.5">
+            <div id="qrSign" class="w-full h-full" aria-hidden="true"></div>
+            <span class="absolute inset-0 m-auto h-fit w-fit rounded bg-accent text-card text-[10px] font-bold px-1.5 py-0.5" data-i18n="qrSample">Sample QR</span>
+          </div>
+          <div class="text-xs font-semibold" data-i18n="ownScan">Scan to order</div>
+        </div>
+        <div class="space-y-2 text-sm">
+          <h3 class="font-display text-xl" data-i18n="ownTableTitle">Table QR ordering</h3>
+          <p class="text-muted" data-i18n="ownTableText">Each table gets a QR sign.</p>
+          <a id="tableTry" href="?table=5#menu" class="inline-block rounded-full bg-primary hover:bg-primaryDark text-card font-semibold px-5 py-2.5" data-i18n="ownTry">Try it as a customer at Table 5</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- CORE: footer -->
+<footer class="bg-tint border-t border-border mt-8">
+  <div class="max-w-6xl mx-auto px-4 py-8 text-sm grid sm:grid-cols-3 gap-5">
+    <div><div class="font-semibold" data-cfg="name">Kopi Kabut</div><p class="text-muted" data-cfg="address">Sample address, Tenom, Sabah</p><p class="text-muted mt-2" data-i18n="footerLine">Order easily on WhatsApp.</p></div>
+    <div><div class="font-semibold" data-i18n="hoursTitle">Opening Hours</div><div id="footerHours" class="text-muted"></div></div>
+    <div><div class="font-semibold" data-i18n="contact">Contact</div><p class="text-muted" data-cfg="waDisplay">sample number</p><p id="igLine" class="text-muted"></p></div>
+  </div>
+  <div class="border-t border-border text-center text-xs text-muted py-4 px-4">© <span id="year"></span> <span data-cfg="name">Kopi Kabut</span>. <span data-i18n="rights">All rights reserved.</span><br><span data-cfg="credit">Interactive Web Demo crafted by @_HSTUDIO24</span></div>
+</footer>
+
+<!-- CORE: bottom nav (phones only) -->
+<nav id="bottomNav" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-card/90 backdrop-blur border-t border-border" aria-label="Quick">
+  <div class="flex justify-around text-xs font-semibold text-muted">
+    <a href="#menu" data-module="orderBag" class="py-3 px-3" data-i18n="navMenu">Menu</a>
+    <a href="#reserve" data-module="enquiry" class="py-3 px-3" data-i18n="navReserve">Reserve</a>
+    <button type="button" id="navBagBtn" data-module="orderBag" class="py-3 px-3" data-i18n="bag">Order Bag</button>
+    <a href="#location" class="py-3 px-3" data-i18n="navLocation">Location</a>
+  </div>
+</nav>
+
+<!-- MODULE: order-bag (drawer) -->
+<div id="bagOverlay" data-module="orderBag" class="fixed inset-0 z-50 hidden">
+  <div id="bagBackdrop" class="absolute inset-0 bg-text/50"></div>
+  <aside role="dialog" aria-modal="true" aria-labelledby="bagTitle" class="absolute right-0 top-0 h-full w-full max-w-md bg-bg overflow-y-auto p-5 space-y-4">
+    <div class="flex items-center justify-between">
+      <h2 id="bagTitle" class="font-display text-2xl" data-i18n="bag">Order Bag</h2>
+      <button type="button" id="closeBagBtn" aria-label="Close" class="rounded-full border border-border w-9 h-9">✕</button>
+    </div>
+    <div id="bagList" class="space-y-3"></div>
+    <div id="checkout" class="hidden space-y-4 border-t border-border pt-4">
+      <label class="block text-sm font-semibold"><span data-i18n="fName">Your Name</span> *
+        <input id="cName" class="mt-1 w-full rounded-xl border border-border px-3 py-2 bg-card font-normal"></label>
+      <label class="block text-sm font-semibold"><span data-i18n="fPhone">WhatsApp / Phone</span> *
+        <input id="cPhone" type="tel" class="mt-1 w-full rounded-xl border border-border px-3 py-2 bg-card font-normal"></label>
+      <label class="block text-sm font-semibold"><span data-i18n="fNotes">Notes</span>
+        <input id="cNotes" class="mt-1 w-full rounded-xl border border-border px-3 py-2 bg-card font-normal"></label>
+      <fieldset class="space-y-2 text-sm">
+        <legend class="font-semibold" data-i18n="fulfil">How to receive</legend>
+        <label id="dineRow" class="hidden flex gap-2"><input type="radio" name="ful" value="dine" id="dineRadio"> <span id="dineLabel"></span></label>
+        <label class="flex gap-2"><input type="radio" name="ful" value="pickup" checked> <span data-i18n="pickup">Self-Pickup</span></label>
+        <label class="flex gap-2 text-muted"><input type="radio" name="ful" value="delivery" id="delRadio" disabled> <span data-i18n="delivery">Rider Delivery</span> <span class="text-xs rounded-full bg-tint px-2" data-i18n="soon">Coming Soon</span></label>
+      </fieldset>
+      <fieldset id="pickupBox" class="space-y-2 text-sm">
+        <legend class="font-semibold" data-i18n="pickupTime">Pickup time</legend>
+        <label class="flex gap-2"><input type="radio" name="when" value="asap" checked> <span id="asapLabel"></span></label>
+        <label class="flex gap-2"><input type="radio" name="when" value="later"> <span data-i18n="pickLater">Choose a time (today)</span></label>
+        <input id="cTime" type="time" step="900" class="hidden w-full rounded-xl border border-border px-3 py-2 bg-card font-normal">
+      </fieldset>
+      <fieldset class="space-y-2 text-sm">
+        <legend class="font-semibold" data-i18n="payHow">Payment</legend>
+        <label class="flex gap-2"><input type="radio" name="pay" value="bank" checked> <span data-i18n="payBank">DuitNow / Bank Transfer</span></label>
+        <label class="flex gap-2"><input type="radio" name="pay" value="counter"> <span data-i18n="payCounter">Pay at Counter</span></label>
+      </fieldset>
+      <div id="bankBox" class="rounded-2xl bg-card border border-border p-4 text-sm space-y-2">
+        <div class="relative w-36 h-36 rounded-xl bg-card border border-border p-2 text-text">
+          <div id="qrArt" class="w-full h-full" aria-hidden="true"></div>
+          <span class="absolute inset-0 m-auto h-fit w-fit rounded bg-accent text-card text-[10px] font-bold px-1.5 py-0.5" data-i18n="qrSample">Sample QR</span>
+        </div>
+        <div><span class="font-semibold" data-i18n="account">Account</span>: <span id="bankNo"></span>
+          <button type="button" id="copyBank" class="ml-2 rounded-full border border-border px-3 py-0.5 text-xs" data-i18n="copy">Copy</button></div>
+        <p class="text-muted" data-i18n="payNote">Pay using the QR or account number, then send your payment slip in the WhatsApp chat.</p>
+      </div>
+      <p class="text-sm text-muted" data-i18n="how">How it works: review your order, send it on WhatsApp, then send your payment slip. We confirm once payment is checked.</p>
+      <div class="text-sm space-y-1 border-t border-border pt-3">
+        <div class="flex justify-between"><span data-i18n="subtotal">Subtotal</span><span id="tSub"></span></div>
+        <div class="flex justify-between font-semibold"><span data-i18n="payNow">To Pay Now</span><span id="tNow"></span></div>
+      </div>
+      <p id="cError" role="alert" class="hidden text-sm font-semibold text-primaryDark bg-accentLight rounded-xl px-3 py-2"></p>
+      <button type="button" id="reviewBtn" class="w-full rounded-full bg-primary hover:bg-primaryDark text-card font-semibold py-3" data-i18n="review">Review Order Summary</button>
+    </div>
+  </aside>
+</div>
+
+<!-- MODULE: order-bag (options popup: opens when an item has a choice) -->
+<div id="optOverlay" data-module="orderBag" class="fixed inset-0 z-[55] hidden">
+  <div id="optBackdrop" class="absolute inset-0 bg-text/60"></div>
+  <div role="dialog" aria-modal="true" aria-labelledby="optTitle" class="absolute bottom-0 inset-x-0 sm:inset-auto sm:left-1/2 sm:top-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:w-[28rem] bg-card rounded-t-3xl sm:rounded-3xl max-h-[90vh] overflow-y-auto p-5 space-y-4">
+    <div class="flex items-start justify-between gap-3">
+      <h2 id="optTitle" class="font-display text-xl"></h2>
+      <button type="button" id="optClose" aria-label="Close" class="shrink-0 rounded-full border border-border w-9 h-9">✕</button>
+    </div>
+    <div id="optBody" class="space-y-4 text-sm"></div>
+    <div class="flex items-center gap-3 pt-1">
+      <div class="flex items-center gap-1">
+        <button type="button" id="optMinus" aria-label="-" class="w-10 h-10 rounded-full border border-border">-</button>
+        <span id="optQty" class="w-7 text-center font-semibold">1</span>
+        <button type="button" id="optPlus" aria-label="+" class="w-10 h-10 rounded-full border border-border">+</button>
+      </div>
+      <button type="button" id="optAdd" class="grow rounded-full bg-primary hover:bg-primaryDark text-card font-semibold py-3"></button>
+    </div>
+  </div>
+</div>
+
+<!-- MODULE: order-bag (order summary modal) -->
+<div id="sumOverlay" data-module="orderBag" class="fixed inset-0 z-[60] hidden">
+  <div class="absolute inset-0 bg-text/60" id="sumBackdrop"></div>
+  <div role="dialog" aria-modal="true" aria-labelledby="sumTitle" class="relative mx-auto mt-16 max-w-md bg-card rounded-2xl p-5 space-y-3 max-h-[80vh] overflow-y-auto">
+    <span class="inline-block text-xs font-semibold rounded-full bg-accentLight px-3 py-1" data-i18n="sumTag">Order Summary · Payment Pending</span>
+    <h2 id="sumTitle" class="font-display text-xl" data-i18n="sumTitle">Your Order</h2>
+    <pre id="sumBody" class="whitespace-pre-wrap text-sm font-body"></pre>
+    <div class="flex flex-col gap-2">
+      <button type="button" id="sendOrderBtn" class="rounded-full bg-primary hover:bg-primaryDark text-card font-semibold py-3" data-i18n="sendOrder">Send Order to WhatsApp</button>
+      <button type="button" id="closeSumBtn" class="rounded-full border border-border py-2.5" data-i18n="back">Back</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite" class="fixed left-1/2 -translate-x-1/2 bottom-20 md:bottom-6 z-[70] hidden rounded-full bg-text text-card text-sm px-4 py-2"></div>
+
+<script>
+/* ============ CONFIG: everything about the business lives here ============ */
+const CONFIG = {
+  NAME: "Kopi Kabut",   // sample name (fictional test cafe)
+  MONOGRAM: "KK",
+  WHATSAPP_NUMBER: "",            // leave "" until the owner agrees (digits only, e.g. 60XXXXXXXXX)
+  WHATSAPP_DISPLAY: "",           // e.g. "+60 XX-XXXX XXXX"
+  INSTAGRAM: "",                  // e.g. "@handle"; hidden while empty
+  ADDRESS: "Sample address, Tenom, Sabah",   // sample
+  MAPS_URL: "https://www.google.com/maps/search/?api=1&query=Tenom+Sabah",   // sample location
+  BANK_ACCOUNT: "DEMO-0000-0000", // placeholder, never a real account
+  DELIVERY_ENABLED: false,
+  DEPOSIT_PERCENT: 100,           // sample: 100 = full payment now
+  PREP_MINUTES: 15,               // sample: shortest time to prepare an order (pickup time rule)
+  PREORDER_MIN_DAYS: 2,           // sample rule: pre-orders need this many days notice
+  REF_PREFIX: "KK",
+  CREDIT: "Interactive Web Demo crafted by @_HSTUDIO24",
+  MODULES: { orderBag: true, enquiry: true, ownerPitch: true },   // switch modules on or off
+  OWNER_SAMPLE: { orders: 400, aov: 20, comm: 25, share: 20 },   // owner-pitch starting numbers: ALL SAMPLE, the owner types real ones
+  // days: 0 = Sunday ... 6 = Saturday. last/last24 = last order time (shown / used by the pickup rule).
+  // Every day 0-6 must belong to one entry. All hours are sample until the owner confirms them.
+  HOURS: [
+    { days: [1,2,3,4,5], open: "08:00", close: "17:00", last: "4:30 PM", last24: "16:30", label: { en: "Mon-Fri", ms: "Isn-Jum", zh: "周一至周五" }, text: "8:00 AM - 5:00 PM" },
+    { days: [6,0],       open: "08:00", close: "20:00", last: "7:30 PM", last24: "19:30", label: { en: "Sat-Sun", ms: "Sab-Ahd", zh: "周六至周日" }, text: "8:00 AM - 8:00 PM" }
+  ],
+  // Free-license photos only. Empty string = fallback block + alt text. Never guess a photo URL.
+  IMAGES: {
+    // Placeholders checked to load. Hero = misty highland mood (not the cafe itself). Replace with the cafe's own photos.
+    hero: "https://images.unsplash.com/photo-1587061949409-02df41d5e562?auto=format&fit=crop&w=1600&q=80",
+    heroAlt: "Wooden cabin in a misty highland forest",
+    items: {
+      apongLatte: "https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=800&q=80"
+      // Empty on purpose (no matching free photo checked yet): handdrip, kopiO, coldBrew, apongCake, kayaToast, nasiLemak
+    }
+  }
+};
+
+/* ============ I18N: same keys in every language ============ */
+const I18N = {
+  en: {
+    demoBanner: "DEMO ONLY: design preview, not a real shop.",
+    navMenu: "Menu", navReserve: "Reserve", navLocation: "Location", bag: "Order Bag",
+    heroBadge: "Tenom highland coffee", heroTitle: "Slow coffee, wrapped in highland mist", heroSubtitle: "Choose what you like, send your order on WhatsApp, and we will confirm it with you.",
+    ctaMenu: "Explore Menu", ctaReserve: "Reserve", todayHours: "Today's hours", address: "Address",
+    open: "Open now", closed: "Closed now",
+    menuTitle: "Menu", menuSubtitle: "Choose an option, add it to your Order Bag, and send your order to us on WhatsApp.",
+    samplePrices: "Sample prices and tags for demo only.", all: "All", add: "Add to Bag", empty: "Your bag is empty.", remove: "Remove",
+    reserveTitle: "Reserve a Table or Pre-Order a Cake", reserveSubtitle: "Tell us what you need and send it on WhatsApp. We will confirm it with you.",
+    fName: "Your Name", fPhone: "WhatsApp / Phone", fType: "Request Type", fDate: "Date", fTime: "Time", fGuests: "Number of guests or quantity", fNotes: "Notes",
+    typeTable: "Table Reservation", typePreorder: "Whole Cake Pre-Order", sendWa: "Send via WhatsApp",
+    locTitle: "Visit Us", pickupNote: "Self-pickup at the cafe counter.", maps: "Open in Google Maps", hoursTitle: "Opening Hours",
+    footerLine: "Order easily on WhatsApp.", contact: "Contact", rights: "All rights reserved.",
+    fulfil: "How to receive", pickup: "Self-Pickup", delivery: "Rider Delivery", soon: "Coming Soon",
+    payHow: "Payment", payBank: "DuitNow / Bank Transfer", payCounter: "Pay at Counter", qrSample: "Sample QR", account: "Account", copy: "Copy",
+    payNote: "Pay using the QR or account number, then send your payment slip in the WhatsApp chat.",
+    how: "How it works: review your order, send it on WhatsApp, then send your payment slip. We confirm once payment is checked.",
+    subtotal: "Subtotal", payNow: "To Pay Now", review: "Review Order Summary",
+    sumTag: "Order Summary · Payment Pending", sumTitle: "Your Order", sendOrder: "Send Order to WhatsApp", back: "Back",
+    errCheckout: "Please add an item and fill in your name and WhatsApp number.", errForm: "Please fill in all fields marked *.",
+    waSample: "WhatsApp number is a sample in this demo.", copied: "Copied", added: "Added to bag",
+    waRef: "Order Ref", waCustomer: "Customer", waItems: "Items", waTotal: "Total", waPay: "To pay now", waMethod: "Receive", waPayMethod: "Payment",
+    waStatus: "Status: Awaiting confirmation from", slipChat: "Send your payment slip in the chat",
+    waSlip: "Payment: DuitNow. I will send my payment slip in this chat.",
+    waRequest: "Request", waDate: "Date", waTime: "Time", waGuests: "Guests / quantity", waNotes: "Notes", waHello: "Hello, I would like to make a request:",
+    lastOrder: "Last order", errPre: "Whole cake pre-orders need at least {n} days notice. Please choose a later date.", preHint: "Whole cakes need {n} days notice (sample rule).",
+    variant: "Choose an option", from: "From", pickupTime: "Pickup time", asap: "As soon as possible (about {n} min)", asapShort: "As soon as possible", pickLater: "Choose a time (today)",
+    errAsap: "We are not taking orders right now. Please choose a pickup time during opening hours.", errTime: "Please choose a pickup time between {a} and {b} today.", errNoSlot: "No pickup times are left today. Please contact us on WhatsApp.",
+    tableBar: "Table {n} · Dine-in. Order here and we will bring it to your table.", dineIn: "Dine-in at Table {n}", dineShort: "Dine-in", tableWord: "Table",
+    ownTag: "Owner view · not shown to customers", ownTitle: "What direct orders could save you", ownNote: "Estimate only. The numbers below are samples: type your own.",
+    ownOrders: "Orders through apps per month", ownAov: "Average order (RM)", ownComm: "App commission (%)", ownShare: "Share that could order direct (%)",
+    ownNow: "Paid to apps each month", ownSaveMonth: "Could keep each month", ownSaveYear: "Could keep each year",
+    ownDisclaimer: "Direct orders still need someone to confirm them on WhatsApp. This is an estimate, not a promise.",
+    ownTableTitle: "Table QR ordering", ownTableText: "Each table gets a QR sign. Guests scan it, order from their phone, and the order arrives on WhatsApp with the table number.",
+    ownTry: "Try it as a customer at Table 5", ownScan: "Scan to order"
+  },
+  ms: {
+    demoBanner: "DEMO SAHAJA: pratonton reka bentuk, bukan kedai sebenar.",
+    navMenu: "Menu", navReserve: "Tempahan", navLocation: "Lokasi", bag: "Beg Pesanan",
+    heroBadge: "Kopi tanah tinggi Tenom", heroTitle: "Kopi perlahan, dibalut kabus tanah tinggi", heroSubtitle: "Pilih apa yang anda suka, hantar pesanan melalui WhatsApp, dan kami akan sahkan dengan anda.",
+    ctaMenu: "Lihat Menu", ctaReserve: "Tempah", todayHours: "Waktu hari ini", address: "Alamat",
+    open: "Buka sekarang", closed: "Tutup sekarang",
+    menuTitle: "Menu", menuSubtitle: "Pilih satu pilihan, tambah ke Beg Pesanan, dan hantar pesanan anda kepada kami melalui WhatsApp.",
+    samplePrices: "Harga dan tag contoh untuk demo sahaja.", all: "Semua", add: "Tambah ke Beg", empty: "Beg anda kosong.", remove: "Buang",
+    reserveTitle: "Tempah Meja atau Pra-Pesan Kek", reserveSubtitle: "Beritahu kami keperluan anda dan hantar melalui WhatsApp. Kami akan sahkan dengan anda.",
+    fName: "Nama Anda", fPhone: "WhatsApp / Telefon", fType: "Jenis Permintaan", fDate: "Tarikh", fTime: "Masa", fGuests: "Bilangan tetamu atau kuantiti", fNotes: "Catatan",
+    typeTable: "Tempahan Meja", typePreorder: "Pra-Pesan Kek Penuh", sendWa: "Hantar melalui WhatsApp",
+    locTitle: "Kunjungi Kami", pickupNote: "Ambil sendiri di kaunter kafe.", maps: "Buka di Google Maps", hoursTitle: "Waktu Operasi",
+    footerLine: "Pesan dengan mudah melalui WhatsApp.", contact: "Hubungi", rights: "Hak cipta terpelihara.",
+    fulfil: "Cara menerima", pickup: "Ambil Sendiri", delivery: "Penghantaran Rider", soon: "Akan Datang",
+    payHow: "Pembayaran", payBank: "DuitNow / Pindahan Bank", payCounter: "Bayar di Kaunter", qrSample: "QR contoh", account: "Akaun", copy: "Salin",
+    payNote: "Bayar menggunakan QR atau nombor akaun, kemudian hantar bukti pembayaran dalam sembang WhatsApp.",
+    how: "Cara ia berfungsi: semak pesanan, hantar melalui WhatsApp, kemudian hantar bukti pembayaran. Kami sahkan selepas bayaran disemak.",
+    subtotal: "Jumlah kecil", payNow: "Bayar Sekarang", review: "Semak Ringkasan Pesanan",
+    sumTag: "Ringkasan Pesanan · Menunggu Bayaran", sumTitle: "Pesanan Anda", sendOrder: "Hantar Pesanan ke WhatsApp", back: "Kembali",
+    errCheckout: "Sila tambah item dan isi nama serta nombor WhatsApp anda.", errForm: "Sila isi semua ruangan bertanda *.",
+    waSample: "Nombor WhatsApp ialah contoh dalam demo ini.", copied: "Disalin", added: "Ditambah ke beg",
+    waRef: "Rujukan Pesanan", waCustomer: "Pelanggan", waItems: "Item", waTotal: "Jumlah", waPay: "Bayar sekarang", waMethod: "Terima", waPayMethod: "Pembayaran",
+    waStatus: "Status: Menunggu pengesahan daripada", slipChat: "Hantar bukti pembayaran anda dalam sembang",
+    waSlip: "Pembayaran: DuitNow. Saya akan hantar bukti pembayaran dalam sembang ini.",
+    waRequest: "Permintaan", waDate: "Tarikh", waTime: "Masa", waGuests: "Tetamu / kuantiti", waNotes: "Catatan", waHello: "Helo, saya ingin membuat permintaan:",
+    lastOrder: "Pesanan terakhir", errPre: "Pra-pesan kek penuh memerlukan notis sekurang-kurangnya {n} hari. Sila pilih tarikh yang lebih lewat.", preHint: "Kek penuh memerlukan notis {n} hari (peraturan contoh).",
+    variant: "Pilih satu", from: "Dari", pickupTime: "Masa ambil", asap: "Secepat mungkin (kira-kira {n} minit)", asapShort: "Secepat mungkin", pickLater: "Pilih masa (hari ini)",
+    errAsap: "Kami tidak menerima pesanan sekarang. Sila pilih masa ambil dalam waktu operasi.", errTime: "Sila pilih masa ambil antara {a} dan {b} hari ini.", errNoSlot: "Tiada masa ambil lagi hari ini. Sila hubungi kami melalui WhatsApp.",
+    tableBar: "Meja {n} · Makan di sini. Pesan di sini dan kami akan hantar ke meja anda.", dineIn: "Makan di Meja {n}", dineShort: "Makan di sini", tableWord: "Meja",
+    ownTag: "Paparan pemilik · tidak dipaparkan kepada pelanggan", ownTitle: "Berapa yang anda boleh jimat dengan pesanan terus", ownNote: "Anggaran sahaja. Nombor di bawah ialah contoh: masukkan nombor anda sendiri.",
+    ownOrders: "Pesanan melalui aplikasi sebulan", ownAov: "Purata pesanan (RM)", ownComm: "Komisen aplikasi (%)", ownShare: "Peratus yang boleh pesan terus (%)",
+    ownNow: "Dibayar kepada aplikasi sebulan", ownSaveMonth: "Boleh disimpan sebulan", ownSaveYear: "Boleh disimpan setahun",
+    ownDisclaimer: "Pesanan terus masih perlu disahkan oleh seseorang melalui WhatsApp. Ini anggaran, bukan janji.",
+    ownTableTitle: "Pesanan melalui QR meja", ownTableText: "Setiap meja mendapat tanda QR. Tetamu imbas, pesan dari telefon, dan pesanan sampai di WhatsApp bersama nombor meja.",
+    ownTry: "Cuba sebagai pelanggan di Meja 5", ownScan: "Imbas untuk pesan"
+  },
+  zh: {
+    demoBanner: "仅为演示：设计预览，并非真实店铺。",
+    navMenu: "菜单", navReserve: "预订", navLocation: "位置", bag: "订单袋",
+    heroBadge: "坦蒙高地咖啡", heroTitle: "高地薄雾中的慢煮咖啡", heroSubtitle: "挑选您喜欢的，通过 WhatsApp 发送订单，我们会与您确认。",
+    ctaMenu: "查看菜单", ctaReserve: "预订", todayHours: "今日营业时间", address: "地址",
+    open: "营业中", closed: "已打烊",
+    menuTitle: "菜单", menuSubtitle: "选择规格，加入订单袋，然后通过 WhatsApp 把订单发给我们。",
+    samplePrices: "价格和标签仅为演示示例。", all: "全部", add: "加入订单袋", empty: "订单袋是空的。", remove: "移除",
+    reserveTitle: "订位或预购蛋糕", reserveSubtitle: "告诉我们您的需求并通过 WhatsApp 发送，我们会与您确认。",
+    fName: "您的姓名", fPhone: "WhatsApp / 电话", fType: "类型", fDate: "日期", fTime: "时间", fGuests: "人数或数量", fNotes: "备注",
+    typeTable: "订位", typePreorder: "整个蛋糕预购", sendWa: "通过 WhatsApp 发送",
+    locTitle: "欢迎光临", pickupNote: "可在咖啡馆柜台自取。", maps: "在 Google 地图打开", hoursTitle: "营业时间",
+    footerLine: "用 WhatsApp 轻松下单。", contact: "联系方式", rights: "版权所有。",
+    fulfil: "取餐方式", pickup: "自取", delivery: "骑手送餐", soon: "即将推出",
+    payHow: "付款方式", payBank: "DuitNow / 银行转账", payCounter: "柜台付款", qrSample: "示例二维码", account: "账号", copy: "复制",
+    payNote: "请扫描二维码或转账至账号，然后在 WhatsApp 聊天中发送付款凭证。",
+    how: "流程：查看订单，通过 WhatsApp 发送，再发送付款凭证。我们核实付款后确认订单。",
+    subtotal: "小计", payNow: "现需付款", review: "查看订单摘要",
+    sumTag: "订单摘要 · 待付款", sumTitle: "您的订单", sendOrder: "通过 WhatsApp 发送订单", back: "返回",
+    errCheckout: "请先加入商品，并填写姓名和 WhatsApp 号码。", errForm: "请填写所有带 * 的项目。",
+    waSample: "此演示中的 WhatsApp 号码仅为示例。", copied: "已复制", added: "已加入订单袋",
+    waRef: "订单编号", waCustomer: "顾客", waItems: "商品", waTotal: "合计", waPay: "现需付款", waMethod: "取餐方式", waPayMethod: "付款方式",
+    waStatus: "状态：等待确认，来自", slipChat: "请在聊天中发送付款凭证",
+    waSlip: "付款：DuitNow。我会在此聊天中发送付款凭证。",
+    waRequest: "需求", waDate: "日期", waTime: "时间", waGuests: "人数 / 数量", waNotes: "备注", waHello: "您好，我想提出以下需求：",
+    lastOrder: "最后点单", errPre: "整个蛋糕需至少提前 {n} 天，请选择较晚的日期。", preHint: "整个蛋糕需提前 {n} 天预购（示例规则）。",
+    variant: "请选择规格", from: "起", pickupTime: "取餐时间", asap: "尽快（约 {n} 分钟）", asapShort: "尽快", pickLater: "选择时间（今天）",
+    errAsap: "我们目前不接受订单，请选择营业时间内的取餐时间。", errTime: "请选择今天 {a} 至 {b} 之间的取餐时间。", errNoSlot: "今天已没有可选的取餐时间，请通过 WhatsApp 联系我们。",
+    tableBar: "{n} 号桌 · 堂食。在此下单，我们会送到您的桌上。", dineIn: "堂食（{n} 号桌）", dineShort: "堂食", tableWord: "桌号",
+    ownTag: "店主视图 · 顾客看不到", ownTitle: "直接下单能为您省下多少", ownNote: "仅为估算。下面的数字只是示例，请填入您自己的数字。",
+    ownOrders: "每月通过平台的订单数", ownAov: "平均每单金额 (RM)", ownComm: "平台佣金 (%)", ownShare: "可改为直接下单的比例 (%)",
+    ownNow: "每月付给平台的费用", ownSaveMonth: "每月可省下", ownSaveYear: "每年可省下",
+    ownDisclaimer: "直接订单仍需有人在 WhatsApp 上确认。这只是估算，并非承诺。",
+    ownTableTitle: "桌面二维码点餐", ownTableText: "每张桌子贴一个二维码。顾客扫码，用手机点餐，订单连同桌号发到 WhatsApp。",
+    ownTry: "以 5 号桌顾客身份试用", ownScan: "扫码点餐"
+  }
+};
+
+/* ============ DATA: menu list (one entry per item; opts = options with prices) ============ */
+const CATS = [
+  { id: "coffee", label: { en: "Coffee", ms: "Kopi", zh: "咖啡" } },
+  { id: "bakes",  label: { en: "Bakes",  ms: "Kek & Roti", zh: "烘焙" } },
+  { id: "bites",  label: { en: "Light Bites", ms: "Hidangan Ringan", zh: "轻食" } }
+];
+// Tags shown on a menu card (best seller etc). Items list them in `tags`. SAMPLE until the owner confirms real best sellers.
+const TAGS = { best: { en: "Best Seller", ms: "Terlaris", zh: "畅销" } };
+// Drink / item options. type "one" = pick one, "many" = tick any. add = extra price (RM, sample).
+// only: "iced" = the group only shows when the iced option is chosen. Items list the groups in `mods`.
+const MODS = {
+  sides: { type: "many", label: { en: "Add-ons", ms: "Tambahan", zh: "加料" }, opts: [
+    { k: "egg", l: { en: "Extra egg", ms: "Telur tambahan", zh: "加蛋" }, add: 2 },
+    { k: "sambal", l: { en: "Extra sambal", ms: "Sambal tambahan", zh: "加参巴辣酱" }, add: 1 } ] },
+  sugar: { type: "one", def: "normal", label: { en: "Sugar", ms: "Gula", zh: "糖度" }, opts: [
+    { k: "normal", l: { en: "Normal", ms: "Biasa", zh: "正常" }, add: 0 },
+    { k: "less", l: { en: "Less sugar", ms: "Kurang manis", zh: "少糖" }, add: 0 },
+    { k: "none", l: { en: "No sugar", ms: "Tanpa gula", zh: "无糖" }, add: 0 } ] },
+  ice: { type: "one", only: "iced", def: "normal", label: { en: "Ice", ms: "Ais", zh: "冰量" }, opts: [
+    { k: "normal", l: { en: "Normal ice", ms: "Ais biasa", zh: "正常冰" }, add: 0 },
+    { k: "less", l: { en: "Less ice", ms: "Kurang ais", zh: "少冰" }, add: 0 } ] },
+  extras: { type: "many", label: { en: "Add-ons", ms: "Tambahan", zh: "加料" }, opts: [
+    { k: "shot", l: { en: "Extra shot", ms: "Shot tambahan", zh: "加浓缩" }, add: 2 },
+    { k: "oat", l: { en: "Oat milk", ms: "Susu oat", zh: "燕麦奶" }, add: 3 } ] }
+};
+// ALL prices (and add-on prices) are SAMPLE (RM) until the owner confirms them.
+const MENU = [
+  { id: "handdrip", cat: "coffee", mods: ["sugar", "ice"], tags: ["best"], title: { en: "Tenom Hand-Drip", ms: "Kopi Titisan Tenom", zh: "坦蒙手冲咖啡" },
+    desc: { en: "Poured slowly by hand, bright and clean.", ms: "Dituang perlahan dengan tangan, segar dan bersih.", zh: "手工慢慢冲泡，清爽明亮。" },
+    opts: [ { k: "hot", l: { en: "Hot", ms: "Panas", zh: "热" }, price: 12 }, { k: "iced", l: { en: "Iced", ms: "Sejuk", zh: "冰" }, price: 13 } ] },
+  { id: "apongLatte", cat: "coffee", mods: ["sugar", "ice", "extras"], tags: ["best"], title: { en: "Gula Apong Latte", ms: "Latte Gula Apong", zh: "Gula Apong 拿铁" },
+    desc: { en: "Smooth latte sweetened with palm sugar.", ms: "Latte lembut dimaniskan dengan gula apong.", zh: "柔滑拿铁，以尼帕棕榈糖调味。" },
+    opts: [ { k: "hot", l: { en: "Hot", ms: "Panas", zh: "热" }, price: 11 }, { k: "iced", l: { en: "Iced", ms: "Sejuk", zh: "冰" }, price: 12 } ] },
+  { id: "kopiO", cat: "coffee", mods: ["sugar"], title: { en: "Kopi O Kabut", ms: "Kopi O Kabut", zh: "Kabut 黑咖啡" },
+    desc: { en: "Classic black coffee, strong and smooth.", ms: "Kopi O klasik, pekat dan lembut.", zh: "经典黑咖啡，浓郁顺滑。" },
+    opts: [ { k: "cup", l: { en: "Cup", ms: "Cawan", zh: "一杯" }, price: 6 } ] },
+  { id: "coldBrew", cat: "coffee", mods: ["sugar", "extras"], title: { en: "Cold Brew", ms: "Cold Brew", zh: "冷萃咖啡" },
+    desc: { en: "Steeped slowly in the cold, served over ice.", ms: "Direndam perlahan dalam sejuk, dihidang dengan ais.", zh: "冷水慢慢萃取，加冰享用。" },
+    opts: [ { k: "iced", l: { en: "Iced", ms: "Sejuk", zh: "冰" }, price: 13 } ] },
+  { id: "apongCake", cat: "bakes", title: { en: "Gula Apong Butter Cake", ms: "Kek Mentega Gula Apong", zh: "Gula Apong 牛油蛋糕" },
+    desc: { en: "Soft butter cake with a caramel note of palm sugar.", ms: "Kek mentega lembut dengan aroma karamel gula apong.", zh: "松软牛油蛋糕，带有棕榈糖的焦糖香。" },
+    opts: [ { k: "slice", l: { en: "Slice", ms: "Hirisan", zh: "一片" }, price: 8 } ] },
+  { id: "kayaToast", cat: "bites", title: { en: "Pandan Kaya Toast", ms: "Roti Bakar Kaya Pandan", zh: "班兰咖椰吐司" },
+    desc: { en: "Crisp toast with pandan kaya and butter.", ms: "Roti bakar rangup dengan kaya pandan dan mentega.", zh: "香脆吐司配班兰咖椰和牛油。" },
+    opts: [ { k: "plate", l: { en: "Plate", ms: "Sepinggan", zh: "一份" }, price: 9 } ] },
+  { id: "nasiLemak", cat: "bites", mods: ["sides"], title: { en: "Nasi Lemak Kabut", ms: "Nasi Lemak Kabut", zh: "Kabut 椰浆饭" },
+    desc: { en: "Fragrant coconut rice with sambal, egg and anchovies. No pork items.", ms: "Nasi santan wangi dengan sambal, telur dan ikan bilis. Tiada item babi.", zh: "香浓椰浆饭配参巴辣酱、蛋和小鱼干。不含猪肉。" },
+    opts: [ { k: "plate", l: { en: "Plate", ms: "Sepinggan", zh: "一份" }, price: 12 } ] }
+];
+
+/* ============ HELPERS ============ */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+let lang = "en";
+try { lang = localStorage.getItem("lang") || "en"; } catch (e) {}
+if (!I18N[lang]) lang = "en";
+const t = k => (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k;
+const L = o => o[lang] || o.en;
+const money = n => "RM " + n.toFixed(2);
+let toastTimer;
+function toast(msg) {
+  const el = $("#toast"); el.textContent = msg; el.classList.remove("hidden");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.add("hidden"), 2600);
+}
+// The one WhatsApp helper: every action ends here.
+function openWhatsApp(text) {
+  if (!CONFIG.WHATSAPP_NUMBER) { toast(t("waSample")); return; }
+  window.open("https://wa.me/" + CONFIG.WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text), "_blank", "noopener");
+}
+
+/* ============ LANGUAGE + CONFIG TEXT ============ */
+function applyLang() {
+  document.documentElement.lang = lang === "zh" ? "zh-Hans" : lang;
+  $$("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+  $$("[data-cfg]").forEach(el => {
+    const m = { name: CONFIG.NAME, monogram: CONFIG.MONOGRAM, address: CONFIG.ADDRESS, credit: CONFIG.CREDIT,
+                waDisplay: CONFIG.WHATSAPP_DISPLAY || "sample number" };
+    el.textContent = m[el.dataset.cfg];
+  });
+  $$(".langBtn").forEach(b => {
+    const on = b.dataset.lang === lang;
+    b.classList.toggle("bg-primary", on); b.classList.toggle("text-card", on);
+    b.setAttribute("aria-pressed", on);
+  });
+  $("#mapsLink").href = CONFIG.MAPS_URL;
+  $("#bankNo").textContent = CONFIG.BANK_ACCOUNT;
+  $("#igLine").textContent = CONFIG.INSTAGRAM;
+  $("#year").textContent = new Date().getFullYear();
+  document.title = CONFIG.NAME + " (DEMO)";
+  $("#asapLabel").textContent = t("asap").replace("{n}", CONFIG.PREP_MINUTES);
+  renderHours(); renderTabs(); renderMenu(); renderBag(); renderHint(); renderTable();
+  $("#signTable").textContent = t("tableWord") + " 5";
+}
+$$(".langBtn").forEach(b => b.addEventListener("click", () => {
+  lang = b.dataset.lang; try { localStorage.setItem("lang", lang); } catch (e) {} applyLang();
+}));
+
+/* ============ HOURS (highlight today) ============ */
+function renderHours() {
+  const now = new Date(), day = now.getDay(), mins = now.getHours() * 60 + now.getMinutes();
+  const toMin = s => { const [h, m] = s.split(":").map(Number); return h * 60 + m; };
+  let todayText = "-", isOpen = false;
+  $("#hoursRows").innerHTML = CONFIG.HOURS.map(h => {
+    const today = h.days.includes(day);
+    if (today) { todayText = h.text; isOpen = mins >= toMin(h.open) && mins < toMin(h.close); }
+    return `<div class="flex justify-between rounded-xl px-3 py-2 ${today ? "bg-accentLight font-semibold" : ""}"><span>${L(h.label)}</span><span class="text-right">${h.text}<span class="block text-xs font-normal text-muted">${t("lastOrder")} ${h.last}</span></span></div>`;
+  }).join("");
+  $("#footerHours").innerHTML = CONFIG.HOURS.map(h => `<div>${L(h.label)}: ${h.text} (${t("lastOrder")} ${h.last})</div>`).join("");
+  $("#todayText").textContent = todayText;
+  $("#openPill").textContent = t(isOpen ? "open" : "closed");
+}
+
+/* ============ SHARED SMALL HELPERS ============ */
+// Table QR (dine-in): a table sign's QR code opens this page with ?table=5. Only short letters/digits are accepted.
+const TABLE = (() => { const v = (new URLSearchParams(location.search).get("table") || "").trim(); return /^[A-Za-z0-9-]{1,4}$/.test(v) ? v : ""; })();
+const pad = n => String(n).padStart(2, "0");
+const toMin = str => { const [h, m] = str.split(":").map(Number); return h * 60 + m; };
+const fmtMin = n => `${pad(Math.floor(n / 60))}:${pad(n % 60)}`;
+
+/* ============ MODULE: order-bag ============ */
+let activeCat = "all";
+const bag = {};     // key -> { id, opt, mods, q }   (same item with different options = different line)
+const chosen = {};  // item id -> { opt, mods }       (what the customer has picked on the card so far)
+// compact = small thumbnail (bag): the fallback is an empty tint block, so the name is not shown twice.
+function imgOrFallback(src, name, w, h, compact) {
+  if (!src) return compact ? `<div class="img-fallback w-full aspect-[4/3] bg-tint rounded-lg"></div>`
+    : `<div class="img-fallback w-full aspect-[4/3] bg-tint grid place-items-center p-4 text-center text-muted font-semibold">${name}</div>`;
+  return `<img src="${src}" width="${w}" height="${h}" loading="lazy" alt="${name}"${compact ? ' data-compact="1"' : ""} class="w-full aspect-[4/3] object-cover${compact ? " rounded-lg" : ""}">`;
+}
+function renderTabs() {
+  const tabs = [{ id: "all", label: { en: t("all"), ms: t("all"), zh: t("all") } }, ...CATS];
+  $("#catTabs").innerHTML = tabs.map(c => `<button type="button" role="tab" aria-selected="${c.id === activeCat}" data-cat="${c.id}" class="shrink-0 rounded-full border border-border px-4 py-1.5 text-sm font-semibold ${c.id === activeCat ? "bg-primary text-card" : "bg-card"}">${L(c.label)}</button>`).join("");
+}
+// The customer's current pick on a card (created on first use).
+function sel(m) {
+  if (!chosen[m.id]) {
+    chosen[m.id] = { opt: m.opts[0].k, mods: {} };
+    (m.mods || []).forEach(g => { chosen[m.id].mods[g] = MODS[g].type === "many" ? [] : MODS[g].def; });
+  }
+  return chosen[m.id];
+}
+// Option groups that apply right now (e.g. "ice" is skipped for hot drinks).
+function activeMods(m, s) {
+  const out = {};
+  (m.mods || []).forEach(g => {
+    const d = MODS[g]; if (d.only && d.only !== s.opt) return;
+    out[g] = d.type === "many" ? [...s.mods[g]].sort() : s.mods[g];
+  });
+  return out;
+}
+function unitPrice(m, s) {
+  let p = m.opts.find(o => o.k === s.opt).price;
+  const a = activeMods(m, s);
+  Object.keys(a).forEach(g => [].concat(a[g]).forEach(k => { const o = MODS[g].opts.find(x => x.k === k); if (o) p += o.add || 0; }));
+  return p;
+}
+function modText(m, s) {   // e.g. "Less sugar · Extra shot" (default choices are not listed)
+  const a = activeMods(m, s), out = [];
+  Object.keys(a).forEach(g => {
+    const d = MODS[g];
+    if (d.type === "one") { if (a[g] !== d.def) out.push(L(d.opts.find(x => x.k === a[g]).l)); }
+    else a[g].forEach(k => out.push(L(d.opts.find(x => x.k === k).l)));
+  });
+  return out.join(" · ");
+}
+function groupHtml(m, g, s) {
+  const d = MODS[g], hide = d.only && d.only !== s.opt ? "hidden" : "";
+  const pill = "inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1";
+  const items = d.opts.map(o => d.type === "one"
+    ? `<label class="${pill}"><input type="radio" name="${m.id}-${g}" data-mod="${m.id}|${g}" value="${o.k}" ${s.mods[g] === o.k ? "checked" : ""}> ${L(o.l)}</label>`
+    : `<label class="${pill}"><input type="checkbox" data-mod-multi="${m.id}|${g}" value="${o.k}" ${s.mods[g].includes(o.k) ? "checked" : ""}> ${L(o.l)}${o.add ? " +" + money(o.add) : ""}</label>`).join("");
+  return `<div data-only="${d.only || ""}" class="${hide}"><div class="font-semibold mb-1">${L(d.label)}</div><div class="flex flex-wrap gap-2">${items}</div></div>`;
+}
+function renderMenu() {
+  $("#menuGrid").innerHTML = MENU.filter(m => activeCat === "all" || m.cat === activeCat).map(m => {
+    const multi = m.opts.length > 1, low = Math.min(...m.opts.map(o => o.price));
+    const tags = (m.tags || []).map(k => `<span class="rounded-full bg-accent text-card text-xs font-semibold px-2.5 py-1 shadow">${L(TAGS[k])}</span>`).join("");
+    return `<article class="rounded-2xl bg-card border border-border overflow-hidden flex flex-col">
+      <div class="relative">${imgOrFallback(CONFIG.IMAGES.items[m.id], L(m.title), 800, 600)}${tags ? `<div class="absolute top-3 left-3 flex flex-wrap gap-1.5">${tags}</div>` : ""}</div>
+      <div class="p-4 flex flex-col gap-2 grow">
+        <h3 class="font-display text-lg">${L(m.title)}</h3>
+        <p class="text-sm text-muted grow">${L(m.desc)}</p>
+        <div class="flex items-center justify-between gap-2"><span class="text-sm text-muted">${m.opts.map(o => L(o.l)).join(" / ")}</span><span class="font-semibold">${multi ? t("from") + " " : ""}${money(low)}</span></div>
+        <button type="button" data-add="${m.id}" class="rounded-full bg-primary hover:bg-primaryDark text-card font-semibold py-2">${t("add")}</button>
+      </div></article>`;
+  }).join("");
+}
+function bagLines() {
+  return Object.entries(bag).filter(([, e]) => e.q > 0).map(([key, e]) => {
+    const m = MENU.find(x => x.id === e.id), o = m.opts.find(x => x.k === e.opt), unit = unitPrice(m, e);
+    return { key, q: e.q, m, o, unit, extra: modText(m, e), line: unit * e.q };
+  });
+}
+function renderBag() {
+  const lines = bagLines(), count = lines.reduce((n, l) => n + l.q, 0), sub = lines.reduce((n, l) => n + l.line, 0);
+  $("#bagCount").textContent = count;
+  $("#bagList").innerHTML = lines.length ? lines.map(l => `<div class="flex items-center gap-3 rounded-2xl bg-card border border-border p-3">
+      <div class="w-14 shrink-0">${imgOrFallback(CONFIG.IMAGES.items[l.m.id], L(l.m.title), 112, 84, true)}</div>
+      <div class="grow text-sm"><div class="font-semibold">${L(l.m.title)}</div><div class="text-muted">${L(l.o.l)}${l.extra ? " · " + l.extra : ""} · ${money(l.unit)}</div>
+        <button type="button" data-rm="${l.key}" class="text-xs underline">${t("remove")}</button></div>
+      <div class="flex items-center gap-1"><button type="button" data-dec="${l.key}" aria-label="-" class="w-8 h-8 rounded-full border border-border">-</button><span class="w-6 text-center">${l.q}</span><button type="button" data-inc="${l.key}" aria-label="+" class="w-8 h-8 rounded-full border border-border">+</button></div>
+    </div>`).join("") : `<p class="text-muted text-sm">${t("empty")}</p>`;
+  $("#checkout").classList.toggle("hidden", !lines.length);
+  const pay = $('input[name="pay"]:checked').value, now = pay === "bank" ? sub * CONFIG.DEPOSIT_PERCENT / 100 : 0;
+  $("#bankBox").classList.toggle("hidden", pay !== "bank");
+  $("#tSub").textContent = money(sub); $("#tNow").textContent = money(now);
+}
+$("#catTabs").addEventListener("click", e => { const b = e.target.closest("[data-cat]"); if (b) { activeCat = b.dataset.cat; renderTabs(); renderMenu(); } });
+function addToBag(m, s, qty) {
+  const mods = activeMods(m, s);
+  const key = [m.id, s.opt, ...Object.keys(mods).sort().map(g => g + "=" + [].concat(mods[g]).join("+"))].join("|");
+  if (!bag[key]) bag[key] = { id: m.id, opt: s.opt, mods, q: 0 };
+  bag[key].q += qty; renderBag(); toast(t("added"));
+}
+// Options popup: opens when an item has a choice (Hot/Iced, sugar, add-ons). Simple items go straight to the bag.
+let optItem = null, optQty = 1;
+function updateOptTotal() {
+  $("#optQty").textContent = optQty;
+  $("#optAdd").textContent = `${t("add")} · ${money(unitPrice(optItem, sel(optItem)) * optQty)}`;
+}
+function renderOpt() {
+  const m = optItem, s = sel(m);
+  const variants = m.opts.length > 1 ? `<div><div class="font-semibold mb-1">${t("variant")}</div><div class="grid grid-cols-2 gap-2">${m.opts.map(o =>
+    `<label class="flex items-center justify-between gap-2 rounded-2xl border border-border px-4 py-3 cursor-pointer has-[:checked]:border-primary has-[:checked]:bg-tint"><span class="flex items-center gap-2"><input type="radio" name="variant" data-opt="${o.k}" value="${o.k}" ${o.k === s.opt ? "checked" : ""}> ${L(o.l)}</span><span class="font-semibold">${money(o.price)}</span></label>`).join("")}</div></div>` : "";
+  $("#optBody").innerHTML = variants + (m.mods || []).map(g => groupHtml(m, g, s)).join("");
+  updateOptTotal();
+}
+function openOpt(m) {
+  delete chosen[m.id]; optItem = m; optQty = 1;   // start from the defaults each time
+  $("#optTitle").textContent = L(m.title); renderOpt();
+  $("#optOverlay").classList.remove("hidden"); $("#optClose").focus();
+}
+const closeOpt = () => $("#optOverlay").classList.add("hidden");
+$("#menuGrid").addEventListener("click", e => {
+  const b = e.target.closest("[data-add]"); if (!b) return;
+  const m = MENU.find(x => x.id === b.dataset.add);
+  if (m.opts.length > 1 || (m.mods || []).length) openOpt(m); else addToBag(m, sel(m), 1);
+});
+$("#optBody").addEventListener("change", e => {
+  const d = e.target.dataset, s = sel(optItem);
+  if (d.opt) {
+    s.opt = d.opt;
+    $$("[data-only]", $("#optBody")).forEach(el => el.classList.toggle("hidden", !!el.dataset.only && el.dataset.only !== s.opt));
+  } else if (d.mod) s.mods[d.mod.split("|")[1]] = e.target.value;
+  else if (d.modMulti) {
+    const arr = s.mods[d.modMulti.split("|")[1]], k = e.target.value;
+    if (e.target.checked) { if (!arr.includes(k)) arr.push(k); } else if (arr.includes(k)) arr.splice(arr.indexOf(k), 1);
+  }
+  updateOptTotal();
+});
+$("#optMinus").addEventListener("click", () => { optQty = Math.max(1, optQty - 1); updateOptTotal(); });
+$("#optPlus").addEventListener("click", () => { optQty = Math.min(20, optQty + 1); updateOptTotal(); });
+$("#optAdd").addEventListener("click", () => { addToBag(optItem, sel(optItem), optQty); closeOpt(); });
+$("#optClose").addEventListener("click", closeOpt);
+$("#optBackdrop").addEventListener("click", closeOpt);
+$("#bagList").addEventListener("click", e => {
+  const g = n => e.target.closest(`[data-${n}]`);
+  if (g("inc")) bag[g("inc").dataset.inc].q++;
+  else if (g("dec")) bag[g("dec").dataset.dec].q = Math.max(0, bag[g("dec").dataset.dec].q - 1);
+  else if (g("rm")) bag[g("rm").dataset.rm].q = 0;
+  else return;
+  renderBag();
+});
+// Image fallback: error events do not bubble, so listen in the capture phase.
+document.addEventListener("error", e => {
+  if (e.target.tagName !== "IMG") return;
+  const d = document.createElement("div"), small = !!e.target.dataset.compact;
+  d.className = "img-fallback w-full aspect-[4/3] bg-tint " + (small ? "rounded-lg" : "grid place-items-center p-4 text-center text-muted font-semibold");
+  if (!small) d.textContent = e.target.alt;
+  e.target.replaceWith(d);
+}, true);
+
+const setBag = open => $("#bagOverlay").classList.toggle("hidden", !open);
+["#openBagBtn", "#navBagBtn"].forEach(q => $(q).addEventListener("click", () => setBag(true)));
+$("#closeBagBtn").addEventListener("click", () => setBag(false));
+$("#bagBackdrop").addEventListener("click", () => setBag(false));
+$$('input[name="pay"]').forEach(r => r.addEventListener("change", renderBag));
+$$('input[name="when"]').forEach(r => r.addEventListener("change", () => $("#cTime").classList.toggle("hidden", $('input[name="when"]:checked').value !== "later")));
+$("#copyBank").addEventListener("click", () => {
+  const done = () => toast(t("copied"));
+  if (navigator.clipboard) navigator.clipboard.writeText(CONFIG.BANK_ACCOUNT).then(done, done); else done();
+});
+
+// Dine-in (only when TABLE is set): the pickup time box is not needed.
+const updateFul = () => $("#pickupBox").classList.toggle("hidden", $('input[name="ful"]:checked').value === "dine");
+$$('input[name="ful"]').forEach(r => r.addEventListener("change", updateFul));
+function renderTable() {
+  $("#tableBar").classList.toggle("hidden", !TABLE); $("#dineRow").classList.toggle("hidden", !TABLE);
+  if (TABLE) { $("#tableBar").textContent = t("tableBar").replace("{n}", TABLE); $("#dineLabel").textContent = t("dineIn").replace("{n}", TABLE); }
+}
+
+// Pickup time rule (today only): ASAP needs the cafe to be open and before last order;
+// a chosen time must be between (open or now + prep time) and the last order time.
+function checkPickup() {
+  const later = $('input[name="when"]:checked').value === "later", now = new Date(), nowMin = now.getHours() * 60 + now.getMinutes();
+  const h = CONFIG.HOURS.find(x => x.days.includes(now.getDay()));
+  if (!h) return { msg: t("errNoSlot") };
+  const open = toMin(h.open), last = toMin(h.last24);
+  if (!later) return nowMin < open || nowMin > last ? { msg: t("errAsap") } : { text: t("asapShort") };
+  const earliest = Math.max(open, nowMin + CONFIG.PREP_MINUTES);
+  if (earliest > last) return { msg: t("errNoSlot") };
+  const v = $("#cTime").value, tm = v ? toMin(v) : -1;
+  if (tm < earliest || tm > last) return { msg: t("errTime").replace("{a}", fmtMin(earliest)).replace("{b}", fmtMin(last)) };
+  return { text: v };
+}
+
+let orderText = "";
+$("#reviewBtn").addEventListener("click", () => {
+  const lines = bagLines(), name = $("#cName").value.trim(), phone = $("#cPhone").value.trim(), err = $("#cError");
+  const fail = msg => { err.textContent = msg; err.classList.remove("hidden"); };
+  if (!lines.length || !name || !phone) return fail(t("errCheckout"));
+  const dine = $('input[name="ful"]:checked').value === "dine";
+  const pk = dine ? { text: "" } : checkPickup(); if (pk.msg) return fail(pk.msg);
+  err.classList.add("hidden");
+  const sub = lines.reduce((n, l) => n + l.line, 0), pay = $('input[name="pay"]:checked').value;
+  const now = pay === "bank" ? sub * CONFIG.DEPOSIT_PERCENT / 100 : 0, d = new Date();
+  const ref = `${CONFIG.REF_PREFIX}-${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}-${Math.floor(1000 + Math.random() * 9000)}`;
+  orderText = [
+    `${t("waRef")}: ${ref}`, `${t("waCustomer")}: ${name} (${phone})`, "", `${t("waItems")}:`,
+    ...lines.map(l => `- ${l.q} x ${L(l.m.title)} (${L(l.o.l)}${l.extra ? ", " + l.extra : ""}) ${money(l.line)}`), "",
+    `${t("waTotal")}: ${money(sub)}`, `${t("waPay")}: ${money(now)}`,
+    ...(dine ? [`${t("waMethod")}: ${t("dineShort")} - ${t("tableWord")} ${TABLE}`] : [`${t("waMethod")}: ${t("pickup")}`, `${t("pickupTime")}: ${pk.text}`]),
+    `${t("waPayMethod")}: ${t(pay === "bank" ? "payBank" : "payCounter")}`,
+    ...($("#cNotes").value.trim() ? [`${t("waNotes")}: ${$("#cNotes").value.trim()}`] : []),
+    ...(pay === "bank" ? [t("waSlip")] : []),
+    `${t("waStatus")} ${CONFIG.NAME}`
+  ].join("\n");
+  // On screen: the slip line becomes a short reminder (the WhatsApp message keeps the full line).
+  $("#sumBody").textContent = pay === "bank" ? orderText.replace("\n" + t("waSlip"), "") + "\n\n📎 " + t("slipChat") : orderText;
+  $("#sumOverlay").classList.remove("hidden");
+});
+$("#sendOrderBtn").addEventListener("click", () => openWhatsApp(orderText));
+const closeSum = () => $("#sumOverlay").classList.add("hidden");
+$("#closeSumBtn").addEventListener("click", closeSum);
+$("#sumBackdrop").addEventListener("click", closeSum);
+document.addEventListener("keydown", e => { if (e.key === "Escape") { closeOpt(); closeSum(); setBag(false); } });
+
+/* ============ MODULE: enquiry-form ============ */
+const localISO = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+// Earliest date: today, or today + PREORDER_MIN_DAYS for a pre-order.
+function minDate() {
+  const d = new Date();
+  if ($("#rType").value === "preorder") d.setDate(d.getDate() + CONFIG.PREORDER_MIN_DAYS);
+  return localISO(d);
+}
+function renderHint() {
+  $("#rHint").textContent = $("#rType").value === "preorder" ? t("preHint").replace("{n}", CONFIG.PREORDER_MIN_DAYS) : "";
+  $("#rDate").min = minDate();
+}
+$("#rType").addEventListener("change", renderHint);
+$("#reserveForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const v = id => $("#" + id).value.trim(), err = $("#rError");
+  const fail = msg => { err.textContent = msg; err.classList.remove("hidden"); };
+  if (!v("rName") || !v("rPhone") || !v("rDate") || !v("rTime")) return fail(t("errForm"));
+  if (v("rDate") < minDate()) return fail(t("errPre").replace("{n}", CONFIG.PREORDER_MIN_DAYS));
+  err.classList.add("hidden");
+  openWhatsApp([
+    t("waHello"), `${t("waCustomer")}: ${v("rName")} (${v("rPhone")})`,
+    `${t("waRequest")}: ${$("#rType").selectedOptions[0].textContent}`,
+    `${t("waDate")}: ${v("rDate")}`, `${t("waTime")}: ${v("rTime")}`,
+    ...(v("rGuests") ? [`${t("waGuests")}: ${v("rGuests")}`] : []),
+    ...(v("rNotes") ? [`${t("waNotes")}: ${v("rNotes")}`] : []),
+    `${t("waStatus")} ${CONFIG.NAME}`
+  ].join("\n"));
+});
+
+/* ============ MODULE: owner-pitch ============ */
+const rm0 = n => "RM " + Math.round(n).toLocaleString("en-MY");
+function renderOwner() {
+  const v = id => Math.max(0, Number($("#" + id).value) || 0);
+  const paid = v("ownOrders") * v("ownAov") * Math.min(100, v("ownComm")) / 100, save = paid * Math.min(100, v("ownShare")) / 100;
+  $("#ownNowVal").textContent = rm0(paid); $("#ownSaveMonthVal").textContent = rm0(save); $("#ownSaveYearVal").textContent = rm0(save * 12);
+}
+function showOwner() {
+  if (CONFIG.MODULES.ownerPitch && (new URLSearchParams(location.search).has("owner") || location.hash === "#owner-demo")) $("#owner-demo").classList.remove("hidden");
+}
+["ownOrders", "ownAov", "ownComm", "ownShare"].forEach(id => $("#" + id).addEventListener("input", renderOwner));
+window.addEventListener("hashchange", showOwner);
+
+/* ============ SAMPLE QR (decorative, NOT scannable on purpose) ============ */
+// Three finder squares plus seeded random dots, centre left clear for the "Sample QR" label. Replace with the owner's real DuitNow QR image later.
+function sampleQr() {
+  const n = 25; let seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const inFinder = (x, y) => (x < 7 && y < 7) || (x >= n - 7 && y < 7) || (x < 7 && y >= n - 7);
+  const ring = (x, y) => { const dx = x < 7 ? x : x - (n - 7), dy = y < 7 ? y : y - (n - 7); return dx === 0 || dx === 6 || dy === 0 || dy === 6 || (dx >= 2 && dx <= 4 && dy >= 2 && dy <= 4); };
+  let cells = "";
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    const centre = x > 9 && x < 15 && y > 10 && y < 14;
+    const on = inFinder(x, y) ? ring(x, y) : (!centre && rnd() > 0.52);
+    if (on) cells += `<rect x="${x}" y="${y}" width="1" height="1"/>`;
+  }
+  return `<svg viewBox="0 0 ${n} ${n}" class="w-full h-full" fill="currentColor" shape-rendering="crispEdges">${cells}</svg>`;
+}
+
+/* ============ CORE: header hides when scrolling down, returns when scrolling up ============ */
+(function () {
+  const hdr = $("#siteHeader"); let lastY = window.scrollY, busy = false;
+  window.addEventListener("scroll", () => {
+    if (busy) return; busy = true;
+    requestAnimationFrame(() => {
+      const y = window.scrollY;
+      if (y > 120 && y > lastY + 6) hdr.classList.add("hdr-hide");
+      else if (y < lastY - 6 || y <= 120) hdr.classList.remove("hdr-hide");
+      lastY = y; busy = false;
+    });
+  }, { passive: true });
+  hdr.addEventListener("focusin", () => hdr.classList.remove("hdr-hide"));   // keyboard users always reach it
+})();
+
+/* ============ START ============ */
+// A module switched off in CONFIG is hidden, not deleted, so the script keeps working.
+$$("[data-module]").forEach(el => { if (!CONFIG.MODULES[el.dataset.module]) el.classList.add("hidden"); });
+if (CONFIG.IMAGES.hero) {
+  const h = $("#heroImg"); h.src = CONFIG.IMAGES.hero; h.alt = CONFIG.IMAGES.heroAlt || CONFIG.NAME; h.classList.remove("hidden");
+  h.addEventListener("error", () => h.classList.add("hidden"));
+}
+$("#qrArt").innerHTML = sampleQr(); $("#qrSign").innerHTML = sampleQr();
+Object.entries(CONFIG.OWNER_SAMPLE).forEach(([k, val]) => { $("#own" + k[0].toUpperCase() + k.slice(1)).value = val; });
+applyLang();
+if (TABLE) $("#dineRadio").checked = true;   // opened from a table QR: dine-in is the default
+updateFul(); renderOwner(); showOwner();
+if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), { threshold: 0.08 });
+  $$(".reveal").forEach(el => io.observe(el));
+} else { $$(".reveal").forEach(el => el.classList.add("in")); }
+window.scrollTo(0, 0);
+</script>
+</body>
+</html>
